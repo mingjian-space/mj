@@ -1,0 +1,2888 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>明见课程体系 · 同频名录</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at 15% 15%, #FCE8EF 0%, transparent 45%),
+                  radial-gradient(circle at 85% 25%, #EAE2F8 0%, transparent 50%),
+                  linear-gradient(160deg, #FFF7F8 0%, #FBF6FD 48%, #F9F5FF 100%);
+      color: #4A424D;
+      min-height: 100vh;
+    }
+    .font-serif-sc {
+      font-family: 'Noto Serif SC', serif;
+    }
+    /* 莫兰迪琉璃微光背景光晕球 */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(62px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.72;
+    }
+    /* 磨砂玻璃卡片与微光描边 */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(253, 248, 252, 0.76) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 10px 30px -10px rgba(152, 126, 178, 0.16),
+                  0 2px 8px -2px rgba(214, 174, 196, 0.12),
+                  inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    }
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(255, 251, 253, 0.97) 0%, rgba(249, 244, 254, 0.96) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 16px 42px -12px rgba(132, 108, 166, 0.24),
+                  inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    /* 营业中呼吸灯绿点 */
+    @keyframes pulseBreath {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(102, 194, 148, 0.65);
+      }
+      50% {
+        transform: scale(1.14);
+        box-shadow: 0 0 0 6px rgba(102, 194, 148, 0);
+      }
+    }
+    .status-dot-active {
+      background-color: #66C294;
+      animation: pulseBreath 2.4s infinite ease-in-out;
+    }
+    .status-dot-resting {
+      background-color: #BEB7C4;
+    }
+    /* 公告无缝跑马灯 */
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+    .marquee-track {
+      display: inline-flex;
+      white-space: nowrap;
+      will-change: transform;
+      animation: marqueeScroll var(--marquee-duration, 18s) linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track,
+    .marquee-wrapper:active .marquee-track {
+      animation-play-state: paused;
+    }
+    /* 隐藏横向滚动条 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 抽屉与弹窗过渡动画 */
+    @keyframes slideUpSheet {
+      from {
+        transform: translateY(100%);
+        opacity: 0.6;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    .animate-sheet-up {
+      animation: slideUpSheet 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeScaleIn {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+    .animate-modal-in {
+      animation: fadeScaleIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    /* 开屏动画微光浮现与淡出 */
+    @keyframes splashPulse {
+      0%, 100% {
+        transform: scale(0.96);
+        opacity: 0.65;
+      }
+      50% {
+        transform: scale(1.06);
+        opacity: 1;
+      }
+    }
+    @keyframes splashTextRise {
+      0% {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .splash-ring {
+      animation: splashPulse 2.4s ease-in-out infinite;
+    }
+    .splash-rise-1 {
+      animation: splashTextRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+    }
+    .splash-rise-2 {
+      animation: splashTextRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+    }
+    .splash-rise-3 {
+      animation: splashTextRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+    }
+    .splash-fade-out {
+      opacity: 0 !important;
+      transform: translateY(-10px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="flex justify-center items-start min-h-screen overflow-x-hidden">
+  <!-- ==================== 开屏微光欢迎帷幕 ==================== -->
+  <div id="splashOverlay" onclick="dismissSplashScreen()"
+       class="fixed inset-0 z-[70] flex flex-col items-center justify-center px-6 bg-gradient-to-b from-[#FFF5F8] via-[#FAF2FC] to-[#F3ECFC] transition-all duration-700 ease-out cursor-pointer select-none">
+    <div class="relative flex items-center justify-center w-24 h-24 mb-5">
+      <div class="splash-ring absolute inset-0 rounded-full bg-gradient-to-tr from-[#EBC4D8]/50 to-[#CFC0EC]/50 blur-md"></div>
+      <div class="relative w-16 h-16 rounded-full bg-white/90 border border-white shadow-[0_8px_24px_rgba(142,122,181,0.18)] flex items-center justify-center text-2xl text-[#5B4B78]">
+        ✦
+      </div>
+    </div>
+    <h1 class="splash-rise-1 font-serif-sc text-[22px] font-bold tracking-[0.18em] text-[#4A424D]">
+      明见课程体系
+    </h1>
+    <div class="splash-rise-2 mt-2 px-3 py-0.5 rounded-full bg-white/85 border border-[#E5D9F0] text-[11px] font-semibold tracking-[0.2em] text-[#5B4B78]">
+      同频名录
+    </div>
+    <p class="splash-rise-3 mt-4 text-xs tracking-[0.16em] text-[#7E7087] flex items-center gap-1.5">
+      <span class="text-[#C489A8] text-[10px]">✧</span>
+      <span>和你的梦角明天就见面吧</span>
+      <span class="text-[#C489A8] text-[10px]">✧</span>
+    </p>
+    <span class="absolute bottom-10 text-[10px] tracking-[0.14em] text-[#A598AE]">
+      轻触屏幕或稍候片刻进入
+    </span>
+  </div>
+
+  <!-- 背景柔光光晕 -->
+  <div class="ambient-orb w-80 h-80 bg-[#F6C8DA] -top-14 -left-14"></div>
+  <div class="ambient-orb w-80 h-80 bg-[#D9CEF5] top-1/3 -right-16"></div>
+  <div class="ambient-orb w-72 h-72 bg-[#FBE0D0] bottom-10 left-4"></div>
+
+  <!-- 移动端主视窗容器（桌面端居中最大430px） -->
+  <div id="appShell" class="relative z-10 w-full max-w-[430px] min-h-screen bg-gradient-to-b from-[#FFF7F8]/95 via-[#FCF7FD]/95 to-[#F9F5FF]/95 sm:my-4 sm:min-h-[calc(100vh-2rem)] sm:rounded-[36px] sm:border sm:border-white/95 sm:shadow-[0_26px_64px_-16px_rgba(126,102,162,0.24)] flex flex-col overflow-hidden">
+
+    <!-- ==================== 视图 1：访客浏览端（前台） ==================== -->
+    <div id="guestView" class="flex-1 flex flex-col pb-24">
+      <!-- 顶部品牌栏与可点击动态跑马灯公告横幅 -->
+      <header class="px-4 pt-4 pb-2.5 sticky top-0 z-20 bg-gradient-to-b from-[#FFF7F8]/98 via-[#FFF7F8]/92 to-transparent backdrop-blur-md">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="font-serif-sc text-[19px] font-bold tracking-wider text-[#4A424D] leading-none">明见课程体系</h1>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-gradient-to-r from-[#F6E8F0] to-[#ECE6FA] text-[#5B4B78] border border-white shadow-2xs shrink-0">同频名录</span>
+            </div>
+            <p class="text-[11px] text-[#7E7087] mt-1.5 tracking-[0.14em] flex items-center gap-1.5">
+              <span class="text-[#C489A8] text-[9px]">✦</span>
+              <span>和你的梦角明天就见面吧</span>
+            </p>
+          </div>
+          <button type="button" onclick="openDisclaimerModal(false)"
+                  class="px-3 py-1.5 rounded-2xl glass-card text-[11px] font-semibold text-[#5B4B78] flex items-center gap-1 active:scale-95 transition shrink-0">
+            <span class="text-[#9A688A]">✧</span>
+            <span>访问声明</span>
+          </button>
+        </div>
+
+        <!-- 动态公告横幅（点击弹出完整公约） -->
+        <button type="button" onclick="openEthicsModal()"
+                class="marquee-wrapper w-full glass-card rounded-2xl px-3 py-2.5 flex items-center gap-2 text-left active:scale-[0.99] transition cursor-pointer overflow-hidden">
+          <span class="shrink-0 px-2 py-0.5 rounded-lg bg-gradient-to-r from-[#F8E7F0] to-[#EFE8FA] text-[#8E4F73] text-[10px] font-semibold border border-white">公告</span>
+          <div class="flex-1 overflow-hidden relative h-4 flex items-center">
+            <div id="announcementMarqueeTrack" class="marquee-track text-xs font-medium" style="color: #6F5B8E;">
+              <!-- 动态渲染跑马灯文本 -->
+            </div>
+          </div>
+          <span class="shrink-0 text-[11px] font-medium text-[#7B6D86]">公约 ›</span>
+        </button>
+      </header>
+
+      <!-- Tab 1 内容：同频名录（学员黄页） -->
+      <main id="tabDirectoryView" class="px-4 pt-1 flex-1 flex flex-col">
+        <!-- 检索与筛选一体化控制区 -->
+        <div class="space-y-2.5 mb-3.5">
+          <!-- 搜索框 -->
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8E7F97] text-xs">⌕</span>
+            <input id="searchInput" type="text" oninput="handleSearchInput(this.value)"
+                   placeholder="搜索学员昵称、个性短标签、认证领域或简介..."
+                   class="w-full pl-9 pr-8 py-2.5 rounded-2xl glass-card text-xs text-[#4A424D] placeholder-[#96889F] focus:outline-none focus:ring-2 focus:ring-[#C9B3E0]" />
+            <button id="clearSearchBtn" type="button" onclick="clearSearch()"
+                    class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#8E7F97] hover:text-[#4A424D]">✕</button>
+          </div>
+
+          <!-- 领域胶囊筛选栏 -->
+          <div id="domainFilterContainer" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+            <!-- JS 动态渲染 -->
+          </div>
+
+          <!-- 双快捷开关与结果统计 -->
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <div class="flex items-center gap-2">
+              <button type="button" id="toggleActiveBtn" onclick="toggleQuickFilter('activeOnly')"
+                      class="px-3 py-1.5 rounded-full text-[11px] font-medium glass-card text-[#5A4E61] flex items-center gap-1.5 transition">
+                <span id="dotFilterActive" class="w-2 h-2 rounded-full bg-[#C7BECB]"></span>
+                <span>只看营业中</span>
+              </button>
+              <button type="button" id="togglePromoBtn" onclick="toggleQuickFilter('promoOnly')"
+                      class="px-3 py-1.5 rounded-full text-[11px] font-medium glass-card text-[#5A4E61] flex items-center gap-1 transition">
+                <span class="text-[#C46B8E]">✦</span>
+                <span>限时特惠</span>
+              </button>
+            </div>
+            <span id="directoryCountLabel" class="text-[11px] font-medium text-[#8C7E96] tabular-nums">共 0 位同频者</span>
+          </div>
+        </div>
+
+        <!-- 学员卡片列表（外收内放极简美学） -->
+        <div id="studentListContainer" class="space-y-3 flex-1">
+          <!-- JS 动态渲染学员卡片或空状态 -->
+        </div>
+
+        <!-- 底部版权（连续点击5下隐藏登录入口） -->
+        <footer class="mt-10 mb-3 text-center">
+          <div id="secretFooterTrigger" onclick="handleFooterSecretClick()"
+               class="inline-flex flex-col items-center gap-1 px-4 py-2 select-none cursor-pointer">
+            <div class="w-12 h-[1px] bg-gradient-to-r from-transparent via-[#D5C6DE] to-transparent mb-0.5"></div>
+            <span class="font-serif-sc text-[11px] tracking-[0.22em] text-[#7E7087] font-medium">
+              明见课程体系
+            </span>
+            <span class="text-[9px] tracking-[0.16em] text-[#A598AE] uppercase">
+              © 2026–2027 · All Rights Reserved
+            </span>
+          </div>
+        </footer>
+      </main>
+
+      <!-- Tab 2 内容：课程理念（品牌初心与私域引流） -->
+      <main id="tabPhilosophyView" class="hidden px-4 pt-1 flex-1 flex-col">
+        <!-- 主理人理念寄语大卡片 -->
+        <div class="glass-card rounded-3xl p-5 mb-5 relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-gradient-to-br from-[#F6D3E3]/60 to-[#DDD0F7]/60 blur-xl pointer-events-none"></div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/90 border border-[#EDE3F2] text-[11px] text-[#6F5B8E] font-semibold mb-3">
+            <span>✧</span>
+            <span>研修体系 · 品牌初心</span>
+          </div>
+          <h2 id="heroTitleDisplay" class="font-serif-sc text-[17px] font-bold text-[#4A424D] leading-snug mb-1.5">
+            在微光与草木之间，陪伴每一颗敏锐的心
+          </h2>
+          <p id="heroSubtitleDisplay" class="text-xs font-medium text-[#9A587A] mb-3">
+            不造神、不制造焦虑，建立有边界的温柔传讯与能量陪伴
+          </p>
+          <div class="h-px bg-gradient-to-r from-[#EBDCEB] via-[#E2D6F3] to-transparent my-3"></div>
+          <p id="founderMessageDisplay" class="text-xs text-[#4F4654] leading-relaxed whitespace-pre-line">
+            <!-- JS 动态渲染主理人寄语 -->
+          </p>
+        </div>
+
+        <!-- 现有课程谱系标题区（东方雅致仪式感与梦幻琉璃视觉升级） -->
+        <div class="glass-card rounded-3xl px-4 py-3.5 mb-3 relative overflow-hidden">
+          <div class="absolute -left-6 -bottom-6 w-20 h-20 rounded-full bg-[#F5D6E6]/45 blur-xl pointer-events-none"></div>
+          <div class="absolute -right-6 -top-6 w-20 h-20 rounded-full bg-[#DFD4F7]/45 blur-xl pointer-events-none"></div>
+          <div class="relative flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-2xl bg-gradient-to-br from-[#F7E8F1] to-[#ECE4FA] border border-white shadow-2xs flex items-center justify-center text-[#6F5B8E] text-sm shrink-0">
+                ✦
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <h3 class="font-serif-sc text-[15px] font-bold tracking-[0.1em] text-[#4A424D]">
+                    现有课程谱系
+                  </h3>
+                  <span class="text-[#C489A8] text-[10px]">✧</span>
+                </div>
+                <p class="text-[10px] tracking-[0.12em] text-[#8A7B94] mt-0.5">
+                  CURRICULUM LINEAGE · 循微光而修心
+                </p>
+              </div>
+            </div>
+            <span id="liveCourseCountBadge"
+                  class="shrink-0 text-[10px] font-semibold text-[#5B4B78] bg-gradient-to-r from-[#FAF3F8] to-[#F2ECFA] px-3 py-1 rounded-full border border-white shadow-2xs tabular-nums">
+              共 4 大研修方向
+            </span>
+          </div>
+          <div class="mt-2.5 flex items-center gap-2">
+            <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#DFD0EA] to-[#E6D7EC]"></span>
+            <span class="text-[9px] text-[#B89BB4] tracking-[0.2em]">❖</span>
+            <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#DFD0EA] to-[#E6D7EC]"></span>
+          </div>
+        </div>
+
+        <!-- 课程谱系卡片列表（不含价目表） -->
+        <div id="courseListContainer" class="space-y-3 mb-5">
+          <!-- JS 动态渲染课程卡片 -->
+        </div>
+
+        <!-- 双主理人私域微信引流专区 -->
+        <div class="glass-card rounded-3xl p-4 mb-4">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-xs font-bold text-[#4A424D] flex items-center gap-1.5">
+                <span class="text-[#9A688A]">✦</span>
+                <span>联系主理人 · 课程与研修咨询</span>
+              </h4>
+              <p class="text-[11px] text-[#7B6E83] mt-0.5">添加主理人微信，了解课程大纲与同频名录认证细则</p>
+            </div>
+          </div>
+          <div id="foundersWechatContainer" class="grid grid-cols-1 gap-2.5">
+            <!-- JS 动态渲染双主理人名片 -->
+          </div>
+        </div>
+
+        <!-- 底部版权 -->
+        <footer class="mt-8 mb-3 text-center">
+          <div onclick="handleFooterSecretClick()"
+               class="inline-flex flex-col items-center gap-1 px-4 py-2 select-none cursor-pointer">
+            <div class="w-12 h-[1px] bg-gradient-to-r from-transparent via-[#D5C6DE] to-transparent mb-0.5"></div>
+            <span class="font-serif-sc text-[11px] tracking-[0.22em] text-[#7E7087] font-medium">
+              明见课程体系
+            </span>
+            <span class="text-[9px] tracking-[0.16em] text-[#A598AE] uppercase">
+              © 2026–2027 · All Rights Reserved
+            </span>
+          </div>
+        </footer>
+      </main>
+
+      <!-- 双栏底部导航 TabBar -->
+      <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-20 px-4 pb-3.5 pt-1 pointer-events-none">
+        <div class="glass-panel rounded-full p-1.5 flex items-center gap-1.5 pointer-events-auto shadow-lg">
+          <button type="button" id="navTabDirectory" onclick="switchGuestTab('directory')"
+                  class="flex-1 py-2.5 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 bg-[#5B4B78] text-white shadow-sm transition">
+            <span>✦</span>
+            <span>同频名录</span>
+          </button>
+          <button type="button" id="navTabPhilosophy" onclick="switchGuestTab('philosophy')"
+                  class="flex-1 py-2.5 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 text-[#4A424D] hover:bg-white/60 transition">
+            <span>✧</span>
+            <span>课程理念</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ==================== 视图 2：学员专属工作台 ==================== -->
+    <div id="studentWorkbenchView" class="hidden flex-1 flex-col pb-10">
+      <!-- 顶部导航 -->
+      <div class="px-4 py-3.5 sticky top-0 z-20 bg-[#FFF7F8]/95 backdrop-blur-md border-b border-white/90 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-semibold text-[#6F5B8E] bg-[#F3EBF9] px-2 py-0.5 rounded-full">学员专属工作台</span>
+          <h2 id="stuWorkbenchTitle" class="font-serif-sc text-base font-bold text-[#4A424D] mt-0.5">你好，研修生</h2>
+        </div>
+        <button type="button" onclick="logoutToGuest()"
+                class="px-3 py-1.5 rounded-full glass-card text-xs font-semibold text-[#4A424D] active:scale-95 transition">
+          退出返回前台
+        </button>
+      </div>
+
+      <div class="p-4 space-y-4">
+        <!-- 官方锁定只读区 -->
+        <div class="glass-card rounded-3xl p-4 bg-gradient-to-br from-[#F7F2FA]/95 to-[#FDF6F9]/95 border border-[#E6DCF0]">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-bold text-[#4E3E6B] flex items-center gap-1.5">
+              <span class="text-[#7C689E]">❖</span>
+              <span>官方认证档案（主理人核发 · 锁定只读）</span>
+            </span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/90 border border-[#EDE3F2]">
+              <span class="text-[#7B6E83]">专属认证编号</span>
+              <span id="stuLockedCode" class="font-mono font-bold text-[#4E3E6B]">MJ-2026-001</span>
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-white/90 border border-[#EDE3F2]">
+              <span class="text-[#7B6E83] block mb-1.5">已认证研修领域</span>
+              <div id="stuLockedDomains" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-white/90 border border-[#EDE3F2]">
+              <span class="text-[#7B6E83] block mb-1.5">腾讯文档考核档案</span>
+              <div id="stuLockedDocsList" class="space-y-1.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 自主编辑区 -->
+        <div class="glass-card rounded-3xl p-4 space-y-3.5">
+          <h3 class="text-xs font-bold text-[#4A424D] flex items-center gap-1.5">
+            <span class="text-[#9A688A]">✦</span>
+            <span>自主名片与营业状态设置</span>
+          </h3>
+
+          <!-- 营业状态切换 -->
+          <div>
+            <label class="block text-[11px] font-medium text-[#685B70] mb-1">当前营业状态</label>
+            <select id="stuEditStatus" onchange="handleStudentStatusChange()"
+                    class="w-full px-3 py-2.5 rounded-2xl bg-white border border-[#DCD0E4] text-xs font-medium text-[#4A424D] focus:outline-none">
+              <option value="active">● 营业中（对外开放预约展示）</option>
+              <option value="resting">☾ 休息中（切换为休息告示展示）</option>
+            </select>
+          </div>
+
+          <!-- 限时特惠开关与文案 -->
+          <div class="p-3 rounded-2xl bg-white/90 border border-[#EDE3F2] space-y-2">
+            <label class="flex items-center justify-between cursor-pointer">
+              <span class="text-xs font-medium text-[#4A424D]">✦ 开启限时特惠标签</span>
+              <input id="stuEditPromoEnabled" type="checkbox" class="w-4 h-4 accent-[#8E7AB5]" />
+            </label>
+            <input id="stuEditPromoText" type="text" maxlength="10" placeholder="特惠短文案（如：新客首单8折，限10字）"
+                   class="w-full px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] focus:outline-none" />
+          </div>
+
+          <!-- 当前展示业务范围（仅限已认证领域勾选） -->
+          <div class="p-3 rounded-2xl bg-white/90 border border-[#EDE3F2] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-[#4A424D]">✧ 当前展示业务范围（自主勾选）</span>
+              <span class="text-[10px] text-[#7B6E83]">仅限已认证领域</span>
+            </div>
+            <div id="stuEditActiveDomainsList" class="grid grid-cols-2 gap-1.5"></div>
+            <p class="text-[10px] text-[#7B6E83] leading-relaxed">
+              提示：来访者在首页筛选对应领域标签时，仅展示您在此处勾选开启的业务（至少保留 1 项）。
+            </p>
+          </div>
+
+          <!-- 展示昵称与微信号 -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-medium text-[#685B70] mb-1">展示昵称</label>
+              <input id="stuEditName" type="text" maxlength="12"
+                     class="w-full px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-[#685B70] mb-1">接单微信号</label>
+              <input id="stuEditWechat" type="text" maxlength="30"
+                     class="w-full px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- 3个个性短标签（严格6字内） -->
+          <div>
+            <label class="block text-[11px] font-medium text-[#685B70] mb-1">3个个性短标签（每项严格限 6 字以内）</label>
+            <div class="grid grid-cols-3 gap-2">
+              <input id="stuEditTag1" type="text" maxlength="6" placeholder="标签1(≤6字)"
+                     class="w-full px-2.5 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs text-center text-[#4A424D] focus:outline-none" />
+              <input id="stuEditTag2" type="text" maxlength="6" placeholder="标签2(≤6字)"
+                     class="w-full px-2.5 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs text-center text-[#4A424D] focus:outline-none" />
+              <input id="stuEditTag3" type="text" maxlength="6" placeholder="标签3(≤6字)"
+                     class="w-full px-2.5 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs text-center text-[#4A424D] focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- 分支 A：营业中编辑区块（保留营业文案） -->
+          <div id="stuActiveFieldsGroup" class="space-y-3 pt-1">
+            <div>
+              <label class="block text-[11px] font-medium text-[#685B70] mb-1">卡片两行简介预览</label>
+              <textarea id="stuEditBio" rows="2" maxlength="80" placeholder="简短介绍你的风格与擅长方向..."
+                        class="w-full px-3 py-2 rounded-2xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] leading-relaxed focus:outline-none"></textarea>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[11px] font-medium text-[#685B70]">个人理念与陪伴风格</label>
+                <button type="button" onclick="openTypesetModal('stuEditPhilosophy', '个人理念与陪伴风格')"
+                        class="text-[11px] text-[#5B4B78] font-semibold hover:underline">✦ 展开排版 / 装饰列点</button>
+              </div>
+              <textarea id="stuEditPhilosophy" rows="3" readonly onclick="openTypesetModal('stuEditPhilosophy', '个人理念与陪伴风格')"
+                        placeholder="点击展开排版编辑器填写个人理念与陪伴风格..."
+                        class="w-full px-3 py-2 rounded-2xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] leading-relaxed cursor-pointer focus:outline-none"></textarea>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[11px] font-medium text-[#685B70]">服务项目与对价参考</label>
+                <button type="button" onclick="openTypesetModal('stuEditServices', '服务项目与对价参考')"
+                        class="text-[11px] text-[#5B4B78] font-semibold hover:underline">✦ 展开排版 / 装饰列点</button>
+              </div>
+              <textarea id="stuEditServices" rows="4" readonly onclick="openTypesetModal('stuEditServices', '服务项目与对价参考')"
+                        placeholder="点击展开排版编辑器填写服务项目与对价参考..."
+                        class="w-full px-3 py-2 rounded-2xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] leading-relaxed cursor-pointer focus:outline-none"></textarea>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[11px] font-medium text-[#685B70]">接单须知与伦理边界</label>
+                <button type="button" onclick="openTypesetModal('stuEditBoundaries', '接单须知与伦理边界')"
+                        class="text-[11px] text-[#5B4B78] font-semibold hover:underline">✦ 展开排版 / 装饰列点</button>
+              </div>
+              <textarea id="stuEditBoundaries" rows="3" readonly onclick="openTypesetModal('stuEditBoundaries', '接单须知与伦理边界')"
+                        placeholder="点击展开排版编辑器填写接单须知与伦理边界..."
+                        class="w-full px-3 py-2 rounded-2xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] leading-relaxed cursor-pointer focus:outline-none"></textarea>
+            </div>
+          </div>
+
+          <!-- 分支 B：休息中专属告示编辑区块（切换时自动出现，不丢失原营业文案） -->
+          <div id="stuRestingFieldsGroup" class="hidden space-y-2 pt-1">
+            <div class="p-3 rounded-2xl bg-[#F6F3F8] border border-[#DFD5E6]">
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-[#5A4E63] mb-1">
+                <span>☾</span>
+                <span>当前处于休息状态 · 专属休息展示文案</span>
+              </div>
+              <p class="text-[11px] text-[#7B6E83] mb-2">
+                您的原有营业简介、理念、价目与须知均已安全保留；休息期间前台卡片与详情页将优先展示下方休息告示：
+              </p>
+              <textarea id="stuEditRestingBio" rows="4" maxlength="160"
+                        placeholder="例如：近期闭关进修与能量休整中，预计下月初恢复接单，感谢理解与等待~"
+                        class="w-full px-3 py-2 rounded-2xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] leading-relaxed focus:outline-none"></textarea>
+            </div>
+          </div>
+
+          <button type="button" id="stuSaveBtn" onclick="saveStudentProfile()"
+                  class="w-full py-3 rounded-2xl bg-[#5B4B78] text-white text-xs font-semibold shadow-md active:scale-[0.99] transition">
+            保存并同步更新云端名片
+          </button>
+        </div>
+
+        <!-- 学员自主修改登录密码（实时同步到云端与主理人端） -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-[#4A424D] flex items-center gap-1.5">
+              <span class="text-[#7C689E]">✧</span>
+              <span>修改工作台登录密码</span>
+            </h3>
+            <span class="text-[10px] text-[#7B6E83]">保存后云端同步至主理人后台</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <input id="stuNewPassword" type="text" maxlength="20" placeholder="输入新密码(4-20位)"
+                   class="w-full px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] focus:outline-none" />
+            <input id="stuConfirmPassword" type="text" maxlength="20" placeholder="再次确认新密码"
+                   class="w-full px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] focus:outline-none" />
+          </div>
+          <button type="button" onclick="updateStudentPasswordOnly()"
+                  class="w-full py-2.5 rounded-2xl bg-white border border-[#C9BBD6] text-xs font-semibold text-[#5B4B78] active:scale-[0.99] transition">
+            更新登录密码
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 视图 3：主理人双人后台 ==================== -->
+    <div id="adminPanelView" class="hidden flex-1 flex-col pb-12">
+      <!-- 顶部栏 -->
+      <div class="px-4 py-3.5 sticky top-0 z-20 bg-[#FFF7F8]/95 backdrop-blur-md border-b border-white/90 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-semibold text-[#9A587A] bg-[#F7E7EF] px-2 py-0.5 rounded-full">双主理人管理中枢</span>
+          <h2 class="font-serif-sc text-base font-bold text-[#4A424D] mt-0.5">后台全局配置与名录管理</h2>
+        </div>
+        <button type="button" onclick="logoutToGuest()"
+                class="px-3 py-1.5 rounded-full glass-card text-xs font-semibold text-[#4A424D] active:scale-95 transition">
+          返回前台
+        </button>
+      </div>
+
+      <!-- 后台子页签切换 -->
+      <div class="px-4 pt-3">
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl glass-card text-[11px] font-medium">
+          <button type="button" id="adminSubTabBtnBrand" onclick="switchAdminSubTab('brand')"
+                  class="py-2 rounded-xl bg-[#5B4B78] text-white font-semibold transition">
+            公告与寄语
+          </button>
+          <button type="button" id="adminSubTabBtnCourses" onclick="switchAdminSubTab('courses')"
+                  class="py-2 rounded-xl text-[#4A424D] transition">
+            课程与领域
+          </button>
+          <button type="button" id="adminSubTabBtnStudents" onclick="switchAdminSubTab('students')"
+                  class="py-2 rounded-xl text-[#4A424D] transition">
+            发号与学员
+          </button>
+        </div>
+      </div>
+
+      <!-- 子页签 1：公告、品牌初心标语、公约与双主理人微信 -->
+      <div id="adminSectionBrand" class="p-4 space-y-4">
+        <!-- 顶部动态公告与字体颜色 -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-bold text-[#4A424D]">✦ 顶部滚动公告与莫兰迪字色</h3>
+            <button type="button" onclick="openTypesetModal('adminAnnouncementText', '顶部滚动公告文案')"
+                    class="text-[11px] text-[#5B4B78] font-semibold hover:underline shrink-0">✦ 展开排版 / 装饰列点</button>
+          </div>
+          <textarea id="adminAnnouncementText" rows="2"
+                    class="w-full px-3 py-2 rounded-2xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] leading-relaxed focus:outline-none"></textarea>
+          <div>
+            <span class="block text-[11px] text-[#7B6E83] mb-1.5">点选公告字体颜色：</span>
+            <div id="announcementColorPalette" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- 品牌初心标语（Tab 2 顶部）与主理人寄语 -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <h3 class="text-xs font-bold text-[#4A424D]">✧ 品牌初心标语与主理人寄语</h3>
+          <div>
+            <label class="block text-[11px] text-[#7B6E83] mb-1">初心主标题（如：在微光与草木之间…）</label>
+            <input id="adminHeroTitle" type="text"
+                   class="w-full px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-[#7B6E83] mb-1">初心副标语（如：不造神、不制造焦虑…）</label>
+            <input id="adminHeroSubtitle" type="text"
+                   class="w-full px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] focus:outline-none" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] text-[#7B6E83]">主理人理念长文寄语</label>
+              <button type="button" onclick="openTypesetModal('adminFounderMessage', '主理人理念长文寄语')"
+                      class="text-[11px] text-[#5B4B78] font-semibold hover:underline">✦ 展开排版 / 装饰列点</button>
+            </div>
+            <textarea id="adminFounderMessage" rows="4"
+                      class="w-full px-3 py-2 rounded-2xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] leading-relaxed focus:outline-none"></textarea>
+          </div>
+        </div>
+
+        <!-- 双主理人私域微信名片编辑 -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <h3 class="text-xs font-bold text-[#4A424D]">❖ 双主理人私域微信号设置</h3>
+          <div class="p-3 rounded-2xl bg-white/90 border border-[#EDE3F2] space-y-2">
+            <span class="text-[11px] font-semibold text-[#5B4B78]">主理人一</span>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adminFounder1Name" type="text" placeholder="老师称呼（如：主理人 · 林栖）"
+                     class="px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] focus:outline-none" />
+              <input id="adminFounder1Wechat" type="text" placeholder="微信号"
+                     class="px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] focus:outline-none" />
+            </div>
+          </div>
+          <div class="p-3 rounded-2xl bg-white/90 border border-[#EDE3F2] space-y-2">
+            <span class="text-[11px] font-semibold text-[#5B4B78]">主理人二</span>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adminFounder2Name" type="text" placeholder="老师称呼（如：主理人 · 南风）"
+                     class="px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] focus:outline-none" />
+              <input id="adminFounder2Wechat" type="text" placeholder="微信号"
+                     class="px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 《从业伦理契约与免责公约》内容编辑 -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <h3 class="text-xs font-bold text-[#4A424D]">◈ 《从业伦理契约与免责公约》弹窗编辑</h3>
+          <div>
+            <label class="block text-[11px] text-[#7B6E83] mb-1">公约顶部导语</label>
+            <input id="adminEthicsIntro" type="text"
+                   class="w-full px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] focus:outline-none" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] text-[#7B6E83]">公约正文条款（支持换行分段）</label>
+              <button type="button" onclick="openTypesetModal('adminEthicsContent', '《从业伦理契约与免责公约》正文条款')"
+                      class="text-[11px] text-[#5B4B78] font-semibold hover:underline">✦ 展开排版 / 装饰列点</button>
+            </div>
+            <textarea id="adminEthicsContent" rows="6"
+                      class="w-full px-3 py-2 rounded-2xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] leading-relaxed focus:outline-none"></textarea>
+          </div>
+        </div>
+
+        <!-- 《访问声明 · 平台中立与交易边界》内容编辑 -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <h3 class="text-xs font-bold text-[#4A424D]">✦ 《访问声明 · 平台中立与交易边界》编辑</h3>
+          <div>
+            <label class="block text-[11px] text-[#7B6E83] mb-1">声明顶部导语</label>
+            <input id="adminDisclaimerIntro" type="text"
+                   class="w-full px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] focus:outline-none" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] text-[#7B6E83]">声明正文条款（首次访问自动弹出 · 右上角可随时重看）</label>
+              <button type="button" onclick="openTypesetModal('adminDisclaimerContent', '《访问声明 · 平台中立与交易边界》正文')"
+                      class="text-[11px] text-[#5B4B78] font-semibold hover:underline">✦ 展开排版 / 装饰列点</button>
+            </div>
+            <textarea id="adminDisclaimerContent" rows="5"
+                      class="w-full px-3 py-2 rounded-2xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] leading-relaxed focus:outline-none"></textarea>
+          </div>
+        </div>
+
+        <button type="button" onclick="saveAdminBrandSettings()"
+                class="w-full py-3 rounded-2xl bg-[#5B4B78] text-white text-xs font-semibold shadow-md active:scale-[0.99] transition">
+          保存并同步至云端数据库
+        </button>
+
+        <!-- 主理人双人后台口令修改 -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-[#4A424D]">✦ 主理人通道口令设置</h3>
+            <span id="adminCurrentPassHint" class="text-[10px] font-mono text-[#7B6E83]">当前：MJ2027</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <input id="adminNewPassInput" type="text" maxlength="24" placeholder="输入新口令(4-24位)"
+                   class="w-full px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] font-mono text-xs text-[#4A424D] focus:outline-none" />
+            <input id="adminConfirmPassInput" type="text" maxlength="24" placeholder="再次确认新口令"
+                   class="w-full px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] font-mono text-xs text-[#4A424D] focus:outline-none" />
+          </div>
+          <button type="button" onclick="updateAdminPasscode()"
+                  class="w-full py-2.5 rounded-2xl bg-white border border-[#C9BBD6] text-xs font-semibold text-[#5B4B78] active:scale-[0.99] transition">
+            更新主理人后台口令
+          </button>
+        </div>
+      </div>
+
+      <!-- 子页签 2：认证领域标签管理 + 课程谱系独立新增与编辑 -->
+      <div id="adminSectionCourses" class="hidden p-4 space-y-4">
+        <!-- 认证领域标签动态增删 -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-[#4A424D]">✦ 认证领域标签管理</h3>
+            <span class="text-[10px] text-[#7B6E83]">同步至首页筛选与发号选项</span>
+          </div>
+          <div id="adminDomainTagsList" class="flex flex-wrap gap-2"></div>
+          <div class="flex items-center gap-2 pt-1">
+            <input id="adminNewDomainInput" type="text" maxlength="8" placeholder="输入新领域名称（如：塔罗指引）"
+                   class="flex-1 px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] focus:outline-none" />
+            <button type="button" onclick="addAdminDomainTag()"
+                    class="px-3.5 py-2 rounded-xl bg-[#5B4B78] text-white text-xs font-semibold shrink-0">
+              + 新增
+            </button>
+          </div>
+        </div>
+
+        <!-- 课程谱系卡片新增 / 编辑一体化工作区 -->
+        <div id="courseEditorCard" class="glass-card rounded-3xl p-4 space-y-3 transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <h3 id="courseEditorHeading" class="text-xs font-bold text-[#4A424D]">✧ 新增课程谱系卡片</h3>
+              <span id="courseEditingBadge" class="hidden px-2 py-0.5 rounded-full bg-[#F3EBF9] text-[#5B4B78] text-[10px] font-semibold">
+                编辑模式
+              </span>
+            </div>
+            <span id="adminCourseCountHint" class="text-[11px] font-medium text-[#5B4B78]">当前共 4 门</span>
+          </div>
+
+          <div>
+            <span class="block text-[11px] text-[#7B6E83] mb-1">1. 选择课程专属单色徽记：</span>
+            <div id="courseEmojiPicker" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div>
+            <span class="block text-[11px] text-[#7B6E83] mb-1">2. 选择标题莫兰迪字色：</span>
+            <div id="courseColorPicker" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <input id="newCourseTitle" type="text" maxlength="16" placeholder="课程名称（如：梦向传讯 · 叙事共鸣）"
+                 class="w-full px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] focus:outline-none" />
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <label class="text-[11px] text-[#7B6E83]">课程理念与研修方向说明（不展示价格）</label>
+              <button type="button" onclick="openTypesetModal('newCourseDesc', '课程理念与研修方向说明')"
+                      class="text-[11px] text-[#5B4B78] font-semibold hover:underline">✦ 展开排版 / 装饰列点</button>
+            </div>
+            <textarea id="newCourseDesc" rows="3" maxlength="200" placeholder="课程理念与研修方向说明（不展示价格）..."
+                      class="w-full px-3 py-2 rounded-2xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] leading-relaxed focus:outline-none"></textarea>
+          </div>
+
+          <div class="flex items-center gap-2 pt-0.5">
+            <button type="button" id="cancelEditCourseBtn" onclick="cancelEditCourseCard()"
+                    class="hidden px-4 py-2.5 rounded-2xl bg-white border border-[#DCD0E4] text-xs font-semibold text-[#5E5266] active:scale-[0.99] transition shrink-0">
+              取消编辑
+            </button>
+            <button type="button" id="submitCourseFormBtn" onclick="submitCourseForm()"
+                    class="flex-1 py-2.5 rounded-2xl bg-[#5B4B78] text-white text-xs font-semibold shadow-sm active:scale-[0.99] transition">
+              + 添加至课程谱系
+            </button>
+          </div>
+        </div>
+
+        <!-- 现有课程列表（支持独立编辑与删除） -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h4 class="text-xs font-bold text-[#4A424D]">现有课程卡片列表</h4>
+            <span class="text-[10px] text-[#8A7B94]">点击「编辑」可修改课程内容</span>
+          </div>
+          <div id="adminCourseListContainer" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- 子页签 3：学员编号发放、档案编辑与单向熔断 -->
+      <div id="adminSectionStudents" class="hidden p-4 space-y-4">
+        <!-- 发放新学员编号 -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <h3 class="text-xs font-bold text-[#4A424D]">❖ 签发新学员专属编号</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] text-[#7B6E83] mb-1">学员编号（自动生成可改）</label>
+              <input id="issueStudentCode" type="text"
+                     class="w-full px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] font-mono text-xs text-[#4A424D] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-[#7B6E83] mb-1">初始登录密码</label>
+              <input id="issueStudentPass" type="text" value="1111"
+                     class="w-full px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] font-mono text-xs text-[#4A424D] focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] text-[#7B6E83] mb-1">学员初始昵称</label>
+            <input id="issueStudentName" type="text" placeholder="如：林间鹿 / 晚风"
+                   class="w-full px-3 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] focus:outline-none" />
+          </div>
+
+          <div>
+            <span class="block text-[10px] text-[#7B6E83] mb-1">勾选官方认证研修领域（支持多修）：</span>
+            <div id="issueDomainsCheckboxes" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-white/90 border border-[#EDE3F2] space-y-2">
+            <span class="block text-[10px] font-semibold text-[#5B4B78]">绑定官方腾讯文档考核档案</span>
+            <input id="issueDocTitle" type="text" value="官方考核认证档案"
+                   class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] focus:outline-none" />
+            <input id="issueDocUrl" type="text" placeholder="粘贴腾讯文档只读分享链接 https://docs.qq.com/..."
+                   class="w-full px-3 py-1.5 rounded-xl bg-white border border-[#DCD0E4] text-xs text-[#4A424D] focus:outline-none" />
+          </div>
+
+          <button type="button" onclick="issueNewStudent()"
+                  class="w-full py-2.5 rounded-2xl bg-[#5B4B78] text-white text-xs font-semibold shadow-sm">
+            ✦ 确认签发编号并同步上线
+          </button>
+        </div>
+
+        <!-- 在册学员名录管理（查看同步密码、编辑考核档案、单向熔断注销） -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h4 class="text-xs font-bold text-[#4A424D]">在册认证学员管理</h4>
+            <span id="adminTotalStudentsBadge" class="text-[11px] text-[#7B6E83]">共 0 人</span>
+          </div>
+          <div id="adminStudentRosterList" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== 弹窗 1：学员详情抽屉弹窗 ==================== -->
+  <div id="studentDetailModal" class="hidden fixed inset-0 z-40 flex items-end justify-center bg-[#362E3B]/50 backdrop-blur-xs"
+       onclick="if(event.target===this) closeStudentDetailModal()">
+    <div id="studentDetailSheet" class="w-full max-w-[430px] max-h-[88vh] rounded-t-[32px] glass-panel flex flex-col overflow-hidden animate-sheet-up">
+      <!-- 顶部抓手与关闭按钮 -->
+      <div class="px-5 pt-3 pb-2 flex items-center justify-between border-b border-white/80 shrink-0">
+        <div class="w-8"></div>
+        <div class="w-10 h-1 rounded-full bg-[#D8CEDE]"></div>
+        <button type="button" onclick="closeStudentDetailModal()"
+                class="w-8 h-8 rounded-full bg-white text-[#4A424D] border border-[#E5DCEB] flex items-center justify-center text-sm">✕</button>
+      </div>
+      <!-- 详情滚动内容区 -->
+      <div id="studentDetailContent" class="p-5 overflow-y-auto space-y-4 flex-1">
+        <!-- JS 动态渲染 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗 2：《从业伦理契约与免责公约》 ==================== -->
+  <div id="ethicsModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-[#362E3B]/50 backdrop-blur-xs"
+       onclick="if(event.target===this) closeEthicsModal()">
+    <div class="w-full max-w-[390px] max-h-[82vh] rounded-3xl glass-panel flex flex-col overflow-hidden animate-modal-in">
+      <div class="px-5 py-4 border-b border-white/80 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="text-[#7C689E]">◈</span>
+          <h3 class="font-serif-sc text-sm font-bold text-[#4A424D]">从业伦理契约与免责公约</h3>
+        </div>
+        <button type="button" onclick="closeEthicsModal()"
+                class="w-7 h-7 rounded-full bg-white text-[#4A424D] border border-[#E5DCEB] text-xs flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3 text-xs text-[#4A424D] leading-relaxed">
+        <div id="ethicsModalIntro" class="p-3 rounded-2xl bg-[#F5EDF9] border border-[#E2D4EE] text-[#4E3E6B] font-semibold">
+          <!-- 动态导语 -->
+        </div>
+        <div id="ethicsModalBody" class="whitespace-pre-line space-y-2">
+          <!-- 动态条款正文 -->
+        </div>
+      </div>
+      <div class="p-4 border-t border-white/80 shrink-0">
+        <button type="button" onclick="closeEthicsModal()"
+                class="w-full py-2.5 rounded-2xl bg-[#5B4B78] text-white text-xs font-semibold shadow-sm active:scale-[0.99] transition">
+          我已知晓并认同以上公约
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗 2C：《访问声明 · 平台中立与交易边界》 ==================== -->
+  <div id="disclaimerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#362E3B]/55 backdrop-blur-xs"
+       onclick="if(event.target===this && !isFirstVisitForced) closeDisclaimerModal()">
+    <div class="w-full max-w-[390px] max-h-[82vh] rounded-3xl glass-panel flex flex-col overflow-hidden animate-modal-in">
+      <div class="px-5 py-4 border-b border-white/80 flex items-center justify-between shrink-0 bg-white/60">
+        <div>
+          <span id="disclaimerModalBadge" class="text-[10px] font-semibold text-[#9A587A] bg-[#F7E7EF] px-2 py-0.5 rounded-full">首次访问须知 · 平台中立声明</span>
+          <h3 class="font-serif-sc text-sm font-bold text-[#4A424D] mt-1">访问声明与交易边界说明</h3>
+        </div>
+        <button type="button" id="disclaimerCloseIconBtn" onclick="closeDisclaimerModal()"
+                class="w-7 h-7 rounded-full bg-white text-[#4A424D] border border-[#E5DCEB] text-xs flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3 text-xs text-[#4A424D] leading-relaxed">
+        <div id="disclaimerModalIntro" class="p-3 rounded-2xl bg-[#F5EDF9] border border-[#E2D4EE] text-[#4E3E6B] font-semibold">
+          <!-- 动态导语 -->
+        </div>
+        <div id="disclaimerModalBody" class="whitespace-pre-line space-y-2">
+          <!-- 动态声明正文 -->
+        </div>
+      </div>
+      <div class="p-4 border-t border-white/80 shrink-0">
+        <button type="button" onclick="acknowledgeDisclaimerModal()"
+                class="w-full py-2.5 rounded-2xl bg-[#5B4B78] text-white text-xs font-semibold shadow-sm active:scale-[0.99] transition">
+          我已知晓，进入同频名录
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗 2B：学员首次登录强制签署《从业伦理契约》弹窗 ==================== -->
+  <div id="firstLoginEthicsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#362E3B]/60 backdrop-blur-xs">
+    <div class="w-full max-w-[390px] max-h-[85vh] rounded-3xl glass-panel flex flex-col overflow-hidden animate-modal-in">
+      <div class="px-5 py-4 border-b border-white/80 flex items-center justify-between shrink-0 bg-white/60">
+        <div>
+          <span class="text-[10px] font-semibold text-[#9A587A] bg-[#F7E7EF] px-2 py-0.5 rounded-full">首次登录必读 · 伦理签署</span>
+          <h3 class="font-serif-sc text-sm font-bold text-[#4A424D] mt-1">《从业伦理契约与免责公约》</h3>
+        </div>
+        <button type="button" onclick="cancelFirstLoginEthics()"
+                class="w-7 h-7 rounded-full bg-white text-[#4A424D] border border-[#E5DCEB] text-xs flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3 text-xs text-[#4A424D] leading-relaxed flex-1">
+        <div id="firstLoginEthicsIntro" class="p-3 rounded-2xl bg-[#F5EDF9] border border-[#E2D4EE] text-[#4E3E6B] font-semibold"></div>
+        <div id="firstLoginEthicsBody" class="whitespace-pre-line space-y-2"></div>
+      </div>
+      <div class="p-4 border-t border-white/80 bg-white/75 space-y-3 shrink-0">
+        <label class="flex items-start gap-2 cursor-pointer select-none">
+          <input id="firstLoginAgreeCheckbox" type="checkbox" onchange="toggleFirstLoginConfirmBtn()"
+                 class="mt-0.5 w-4 h-4 accent-[#5B4B78] shrink-0" />
+          <span class="text-[11px] font-medium text-[#4A424D] leading-snug">
+            我已完整阅读并承诺严格遵守以上《从业伦理契约与免责公约》，自愿接受双主理人与来访者监督。
+          </span>
+        </label>
+        <button type="button" id="firstLoginConfirmBtn" disabled onclick="confirmFirstLoginEthics()"
+                class="w-full py-2.5 rounded-2xl bg-[#5B4B78] text-white text-xs font-semibold shadow-sm transition opacity-45 cursor-not-allowed">
+          请先勾选上方同意条款
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗 3：三端身份验证登录弹窗（底部版权连点5下触发） ==================== -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#362E3B]/55 backdrop-blur-xs"
+       onclick="if(event.target===this) closeLoginModal()">
+    <div class="w-full max-w-[370px] rounded-3xl glass-panel p-5 space-y-4 animate-modal-in">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-sc text-base font-bold text-[#4A424D]">✦ 身份通道验证</h3>
+        <button type="button" onclick="closeLoginModal()"
+                class="w-7 h-7 rounded-full bg-white text-[#4A424D] border border-[#E5DCEB] text-xs flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- 切换学员/主理人登录 Tab -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-white/90 border border-[#EAE0EE] text-xs">
+        <button type="button" id="loginTabStudent" onclick="switchLoginMode('student')"
+                class="py-2 rounded-xl bg-[#5B4B78] text-white font-semibold transition">
+          学员工作台
+        </button>
+        <button type="button" id="loginTabAdmin" onclick="switchLoginMode('admin')"
+                class="py-2 rounded-xl text-[#4A424D] font-medium transition">
+          主理人后台
+        </button>
+      </div>
+
+      <!-- 学员登录表单 -->
+      <div id="loginFormStudent" class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-medium text-[#5E5266] mb-1">学员专属编号</label>
+          <input id="loginStudentCode" type="text" placeholder="请输入您的专属编号（如：MJ-2026-001）"
+                 class="w-full px-3 py-2.5 rounded-xl bg-white border border-[#DCD0E4] font-mono text-xs text-[#4A424D] focus:outline-none focus:ring-2 focus:ring-[#8E7AB5]" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium text-[#5E5266] mb-1">独立工作台密码</label>
+          <input id="loginStudentPassword" type="password" placeholder="请输入工作台密码"
+                 class="w-full px-3 py-2.5 rounded-xl bg-white border border-[#DCD0E4] font-mono text-xs text-[#4A424D] focus:outline-none focus:ring-2 focus:ring-[#8E7AB5]" />
+        </div>
+        <button type="button" onclick="submitStudentLogin()"
+                class="w-full py-2.5 rounded-2xl bg-[#5B4B78] text-white text-xs font-semibold shadow-sm active:scale-[0.99] transition">
+          进入学员专属工作台
+        </button>
+      </div>
+
+      <!-- 主理人登录表单 -->
+      <div id="loginFormAdmin" class="hidden space-y-3">
+        <div>
+          <label class="block text-[11px] font-medium text-[#5E5266] mb-1">主理人双人管理口令</label>
+          <input id="loginAdminPassword" type="password" placeholder="请输入主理人管理口令"
+                 class="w-full px-3 py-2.5 rounded-xl bg-white border border-[#DCD0E4] font-mono text-xs text-[#4A424D] focus:outline-none focus:ring-2 focus:ring-[#8E7AB5]" />
+        </div>
+        <button type="button" onclick="submitAdminLogin()"
+                class="w-full py-2.5 rounded-2xl bg-[#5B4B78] text-white text-xs font-semibold shadow-sm active:scale-[0.99] transition">
+          进入主理人后台中枢
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗 4：通用文案排版助手卡片（学员端 & 主理人端共用） ==================== -->
+  <div id="typesetModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#362E3B]/55 backdrop-blur-xs"
+       onclick="if(event.target===this) closeTypesetModal()">
+    <div id="typesetDialog" class="w-full max-w-[430px] h-[82vh] sm:h-[78vh] rounded-t-[28px] sm:rounded-3xl glass-panel flex flex-col overflow-hidden animate-sheet-up">
+      <!-- 顶部固定栏 -->
+      <div class="px-4 py-3 border-b border-white/80 flex items-center justify-between shrink-0 bg-white/80">
+        <div>
+          <span class="text-[10px] text-[#5B4B78] font-semibold">✦ 文案排版助手</span>
+          <h4 id="typesetModalTitle" class="text-xs font-bold text-[#4A424D]">编辑内容</h4>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeTypesetModal()"
+                  class="px-3 py-1.5 rounded-full bg-white text-[#4A424D] text-xs font-medium border border-[#DCD0E4]">取消</button>
+          <button type="button" onclick="applyTypesetContent()"
+                  class="px-3.5 py-1.5 rounded-full bg-[#5B4B78] text-white text-xs font-semibold shadow-xs">完成</button>
+        </div>
+      </div>
+
+      <!-- 中部独立可上下滑动编辑视区 -->
+      <div id="typesetScrollArea" class="flex-1 overflow-y-auto p-4 bg-white/75">
+        <textarea id="typesetTextarea" oninput="autoResizeTypesetTextarea()"
+                  placeholder="在此输入详细内容，点击底部列点符号可自动换行插入简约前缀..."
+                  class="w-full min-h-[240px] bg-transparent text-xs text-[#4A424D] leading-relaxed resize-none focus:outline-none"></textarea>
+      </div>
+
+      <!-- 底部固定简约列点符号工具栏 -->
+      <div class="px-3 py-2.5 border-t border-white/90 bg-[#FAF5FC] shrink-0 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] text-[#6E6078] font-medium">点选简约装饰列点插入行首：</span>
+          <button type="button" onclick="insertContinuationBullet()"
+                  class="px-2 py-0.5 rounded-lg bg-white border border-[#DCD0E4] text-[10px] text-[#4E3E6B] font-semibold active:scale-95">
+            ↵ 换行延续符号
+          </button>
+        </div>
+        <div id="decorativeBulletsBar" class="grid grid-cols-6 gap-1.5">
+          <!-- JS 动态渲染 12 款简约单色列点 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗 5：主理人编辑在册学员考核档案弹窗 ==================== -->
+  <div id="editStudentArchiveModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#362E3B]/55 backdrop-blur-xs"
+       onclick="if(event.target===this) closeEditStudentArchiveModal()">
+    <div class="w-full max-w-[390px] max-h-[85vh] rounded-3xl glass-panel flex flex-col overflow-hidden animate-modal-in">
+      <div class="px-5 py-3.5 border-b border-white/80 flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[10px] text-[#5B4B78] font-semibold">官方资质与档案修订</span>
+          <h4 id="editArchiveStudentHeader" class="text-xs font-bold text-[#4A424D]">学员档案编辑</h4>
+        </div>
+        <button type="button" onclick="closeEditStudentArchiveModal()"
+                class="w-7 h-7 rounded-full bg-white text-[#4A424D] border border-[#E5DCEB] text-xs flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-3.5 flex-1 text-xs">
+        <div>
+          <span class="block text-[11px] font-semibold text-[#4E3E6B] mb-1.5">已认证研修领域（可多选调整）：</span>
+          <div id="editArchiveDomainsList" class="grid grid-cols-2 gap-1.5"></div>
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-[#4E3E6B]">腾讯文档考核档案列表：</span>
+            <button type="button" onclick="addArchiveDocRow()"
+                    class="px-2.5 py-1 rounded-lg bg-[#F3EBF9] text-[#4E3E6B] text-[11px] font-semibold">+ 新增文档</button>
+          </div>
+          <div id="editArchiveDocsContainer" class="space-y-2"></div>
+        </div>
+      </div>
+      <div class="p-4 border-t border-white/80 flex gap-2 shrink-0">
+        <button type="button" onclick="closeEditStudentArchiveModal()"
+                class="flex-1 py-2.5 rounded-2xl bg-white border border-[#DCD0E4] text-xs font-medium text-[#4A424D]">取消</button>
+        <button type="button" onclick="saveEditedStudentArchive()"
+                class="flex-1 py-2.5 rounded-2xl bg-[#5B4B78] text-white text-xs font-semibold">保存档案变更</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗 6：自定义确认对话框（替代 confirm()） ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#362E3B]/55 backdrop-blur-xs">
+    <div class="w-full max-w-[330px] rounded-3xl glass-panel p-5 space-y-3.5 animate-modal-in">
+      <h4 id="confirmModalTitle" class="font-serif-sc text-sm font-bold text-[#4A424D]">确认操作</h4>
+      <p id="confirmModalMessage" class="text-xs text-[#4A424D] leading-relaxed"></p>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="closeConfirmModal()"
+                class="flex-1 py-2 rounded-xl bg-white border border-[#DCD0E4] text-xs font-medium text-[#4A424D]">取消</button>
+        <button type="button" id="confirmModalOkBtn"
+                class="flex-1 py-2 rounded-xl bg-[#A84A66] text-white text-xs font-semibold">确认执行</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 全局轻量 Toast 提示 ==================== -->
+  <div id="toastContainer" class="fixed top-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none transition-all duration-200 opacity-0 -translate-y-2">
+    <div class="px-4 py-2.5 rounded-full bg-[#2F2A3D]/95 text-[#FFFFFF] border border-white/25 text-xs font-semibold shadow-[0_12px_28px_rgba(32,26,44,0.42)] flex items-center gap-1.5 whitespace-nowrap">
+      <span id="toastIcon" class="text-[#F5B8D1]">✦</span>
+      <span id="toastText" class="text-white">已复制</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 0. Supabase 云端数据库实时连接配置（正式上线版）
+    // =========================================================================
+    const SUPABASE_URL = 'https://mnwxjgweefuyqgtkvbby.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_S7y_B8lrxH0r3g9PP9lQpw_WpWIJyHa';
+    const SUPABASE_TABLE = 'site_store';
+    const SUPABASE_ROW_ID = 'main';
+
+    const STORAGE_KEY = 'MINGJIAN_DIRECTORY_PROD_CACHE_V1';
+    const FIRST_VISIT_ACK_KEY = 'MINGJIAN_DISCLAIMER_ACCEPTED_V1';
+    const ADMIN_SECRET_PASS = 'MJ2027';
+
+    // 莫兰迪色板预设
+    const MORANDI_PALETTE = [
+      { name: '暮山紫', hex: '#7C689E' },
+      { name: '烟灰粉', hex: '#A86B8A' },
+      { name: '豆沙玫瑰', hex: '#B57482' },
+      { name: '鼠尾草绿', hex: '#688B7A' },
+      { name: '雾霾蓝', hex: '#647F9C' },
+      { name: '暖陶褐', hex: '#9A7465' },
+      { name: '黛墨灰', hex: '#4A424D' }
+    ];
+
+    // 课程常用单色简约符号库
+    const COURSE_EMOJIS = ['✦', '✧', '❖', '◈', '☾', '✿', '❀', '❧', '⋆', '♡', '◇', '○'];
+
+    // 12 款简约单色排版列点符号
+    const DECORATIVE_BULLETS = ['•', '✦', '✧', '♡', '♥', '❖', '◈', '⋆', '✿', '☾', '❀', '❧'];
+
+    // 头像柔和渐变预设
+    const AVATAR_GRADIENTS = [
+      'from-[#E8B8CE] to-[#C6B4E3]',
+      'from-[#D6C5EB] to-[#B7D0E8]',
+      'from-[#F0C8C2] to-[#E2B8D4]',
+      'from-[#C5DFD3] to-[#C2CBE6]',
+      'from-[#E6C7DF] to-[#D4C3EC]'
+    ];
+
+    // 正式上线初始全局配置（学员列表初始为空，展示“名录虚位以待，期待你的加入”）
+    const DEFAULT_APP_DATA = {
+      adminPass: ADMIN_SECRET_PASS,
+      announcement: {
+        text: '✦ 欢迎来到「明见课程体系 · 同频名录」｜所有在册学员均已通过官方考核并签署《从业伦理契约与免责公约》，点击横幅阅读完整公约条款 ✦',
+        color: '#6F5B8E'
+      },
+      heroTitle: '在微光与草木之间，陪伴每一颗敏锐的心',
+      heroSubtitle: '不造神、不制造焦虑，建立有边界的温柔传讯与能量陪伴',
+      founderMessage: '我们始终相信，真正有温度的陪伴与能量调频，不是替任何人做人生抉择，而是像一盏静默的琉璃微光，在迷雾里照见你原本就拥有的内在力量。\n\n每一位入驻「同频名录」的研修生，均已完成系统课程研习、实操考核与伦理契约签署。愿你在这里遇见同频、真诚、守边界的守护者。',
+      foundersWechat: [
+        { name: '主理人 · 一', wechat: '待主理人后台填写' },
+        { name: '主理人 · 二', wechat: '待主理人后台填写' }
+      ],
+      ethicsIntro: '本名录所有认证学员均已正式签署以下从业伦理契约，接受主理人与来访者的共同监督：',
+      ethicsContent: '一、非医疗与非决策声明\n本名录所提供的梦向传讯、文字陪伴、能量调频与草药锚定服务，均属于心灵文化与自我探索范畴，不可替代专业医疗诊断、心理治疗或法律财务建议。\n\n二、尊重自由意志与清晰边界\n认证学员绝不制造恐慌与焦虑，不以任何形式诱导高额消费，尊重每位来访者的独立人格与自由意志。\n\n三、严格隐私保密协议\n来访者在交流中分享的个人故事、情感隐私均受严格保密，未经本人书面允许绝不对外披露或用作案例展示。\n\n四、双向监督与熔断机制\n如发现认证学员存在违反伦理公约行为，来访者可随时联系主理人反馈核实，一经查实将立即执行永久除名熔断。',
+      disclaimerIntro: '欢迎访问「明见课程体系 · 同频名录」。为保障双方清晰边界，请在浏览前知悉以下平台中立声明：',
+      disclaimerContent: '一、仅作官方认证名录展示\n本网站仅作为「明见课程体系」考核结业学员的资质档案与公开联络黄页展示平台，不构成任何形式的商业担保或强制推荐。\n\n二、零抽成与独立交易边界\n本网站及主理人不参与任何学员的私域接单分成，不经手、不代收任何服务资金交易。所有服务内容、排期与对价均由预约者与学员双方在私域自主沟通确认。\n\n三、理性消费与双向监督\n请来访者在充分了解学员简介、接单须知与《从业伦理契约》后理性预约；如遇违反伦理契约之行为，欢迎随时通过「课程理念」页联系主理人反馈。',
+      domainTags: ['梦向传讯', '文字陪伴', '能量调频', '草药锚定'],
+      courses: [
+        {
+          id: 'c1',
+          emoji: '☾',
+          title: '梦向传讯 · 叙事共鸣',
+          color: '#7C689E',
+          desc: '以温柔细腻的意象捕捉与共情叙事，连接潜意识深处的思念与回响，让每一次传讯都有迹可循。'
+        },
+        {
+          id: 'c2',
+          emoji: '❧',
+          title: '文字陪伴 · 深度倾听',
+          color: '#A86B8A',
+          desc: '用有温度、有边界的文字书信与即时对话，陪伴走过情绪低谷与自我梳理的安静时光。'
+        },
+        {
+          id: 'c3',
+          emoji: '✦',
+          title: '能量调频 · 场域净化',
+          color: '#647F9C',
+          desc: '觉察日常情绪耗散与紧绷节点，通过呼吸引导与意象调频，协助恢复内在秩序与松弛感。'
+        },
+        {
+          id: 'c4',
+          emoji: '✿',
+          title: '草药锚定 · 自然仪式',
+          color: '#688B7A',
+          desc: '结合草本植物气味与生活微仪式，将抽象的自我期许锚定在触手可及的日常器物之中。'
+        }
+      ],
+      students: []
+    };
+
+    // 全局运行状态
+    let appData = loadLocalCache();
+    let currentRole = 'guest';
+    let currentGuestTab = 'directory';
+    let loggedInStudentId = null;
+    let pendingFirstLoginStudentId = null;
+    let isCloudSyncing = false;
+
+    // 筛选状态
+    let filterState = {
+      searchQuery: '',
+      selectedDomain: '全部',
+      activeOnly: false,
+      promoOnly: false
+    };
+
+    // 主理人后台编辑器选中与编辑状态
+    let selectedCourseEmoji = '✦';
+    let selectedCourseColor = '#7C689E';
+    let editingCourseId = null;
+    let editingArchiveStudentId = null;
+
+    // 排版弹窗目标字段 ID
+    let activeTypesetTargetId = null;
+
+    // 隐藏入口点击计数
+    let secretClickCount = 0;
+    let secretClickTimer = null;
+
+    // 开屏动画与首访声明状态
+    let splashDismissed = false;
+    let isFirstVisitForced = false;
+
+    // =========================================================================
+    // 1. Supabase 云端读写与本地容灾缓存引擎
+    // =========================================================================
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_APP_DATA));
+        const parsed = JSON.parse(raw);
+        return Object.assign(JSON.parse(JSON.stringify(DEFAULT_APP_DATA)), parsed);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_APP_DATA));
+      }
+    }
+
+    function saveLocalCache() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {}
+    }
+
+    async function fetchCloudData() {
+      if (!SUPABASE_URL || !SUPABASE_KEY) return false;
+      try {
+        const endpoint = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.${encodeURIComponent(SUPABASE_ROW_ID)}&select=data`;
+        const res = await fetch(endpoint, {
+          method: 'GET',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Content-Type': 'application/json'
+          }
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length > 0 && rows[0].data) {
+          appData = Object.assign(JSON.parse(JSON.stringify(DEFAULT_APP_DATA)), rows[0].data);
+          saveLocalCache();
+          return true;
+        } else {
+          // 云端尚无初始行，自动将初始配置推送初始化到 Supabase
+          await pushCloudData(true);
+          return true;
+        }
+      } catch (err) {
+        console.warn('云端拉取失败，当前使用本地缓存展示:', err);
+        return false;
+      }
+    }
+
+    async function pushCloudData(silent = false) {
+      saveLocalCache();
+      if (!SUPABASE_URL || !SUPABASE_KEY) return true;
+      if (isCloudSyncing) return false;
+      isCloudSyncing = true;
+      try {
+        const endpoint = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`;
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`,
+            'Content-Type': 'application/json',
+            'Prefer': 'resolution=merge-duplicates,return=minimal'
+          },
+          body: JSON.stringify({
+            id: SUPABASE_ROW_ID,
+            data: appData,
+            updated_at: new Date().toISOString()
+          })
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        isCloudSyncing = false;
+        return true;
+      } catch (err) {
+        isCloudSyncing = false;
+        console.error('云端同步失败:', err);
+        if (!silent) {
+          showToast('云端网络波动，请稍后重试保存', '!');
+        }
+        return false;
+      }
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, icon = '✦') {
+      const container = document.getElementById('toastContainer');
+      const iconEl = document.getElementById('toastIcon');
+      const textEl = document.getElementById('toastText');
+      if (!container) return;
+      iconEl.textContent = icon;
+      textEl.textContent = message;
+      container.classList.remove('opacity-0', '-translate-y-2');
+      container.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        container.classList.remove('opacity-100', 'translate-y-0');
+        container.classList.add('opacity-0', '-translate-y-2');
+      }, 2200);
+    }
+
+    function copyText(text, successMsg = '已复制到剪贴板') {
+      if (!text) return;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, '✦');
+      } catch (err) {
+        showToast('复制失败，请手动长按复制', '!');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // 2. 前台（访客浏览端）渲染逻辑
+    // =========================================================================
+    function renderAllGuestViews() {
+      renderAnnouncementBanner();
+      renderDomainFilters();
+      renderStudentList();
+      renderPhilosophyView();
+    }
+
+    function renderAnnouncementBanner() {
+      const track = document.getElementById('announcementMarqueeTrack');
+      if (!track) return;
+      const msg = appData.announcement?.text || '✦ 欢迎来到同频名录 ✦';
+      const color = appData.announcement?.color || '#6F5B8E';
+      track.style.color = color;
+      const duration = Math.max(14, Math.round(msg.length * 0.36));
+      track.style.setProperty('--marquee-duration', `${duration}s`);
+      const safeMsg = escapeHtml(msg);
+      track.innerHTML = `<span class="pr-10">${safeMsg}</span><span class="pr-10">${safeMsg}</span>`;
+    }
+
+    function renderDomainFilters() {
+      const container = document.getElementById('domainFilterContainer');
+      if (!container) return;
+      const allDomains = ['全部', ...(appData.domainTags || [])];
+      if (!allDomains.includes(filterState.selectedDomain)) {
+        filterState.selectedDomain = '全部';
+      }
+      container.innerHTML = allDomains.map(domain => {
+        const isSelected = filterState.selectedDomain === domain;
+        return `
+          <button type="button" onclick="selectDomainFilter('${escapeHtml(domain)}')"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition shrink-0 ${
+                    isSelected
+                      ? 'bg-[#5B4B78] text-white shadow-xs'
+                      : 'glass-card text-[#5A4E61] hover:text-[#4A424D]'
+                  }">
+            ${domain === '全部' ? '✦ 全部' : escapeHtml(domain)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDomainFilter(domain) {
+      filterState.selectedDomain = domain;
+      renderDomainFilters();
+      renderStudentList();
+    }
+
+    function handleSearchInput(val) {
+      filterState.searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', !filterState.searchQuery);
+      }
+      renderStudentList();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      if (input) input.value = '';
+      handleSearchInput('');
+    }
+
+    function toggleQuickFilter(key) {
+      filterState[key] = !filterState[key];
+      const activeBtn = document.getElementById('toggleActiveBtn');
+      const dotActive = document.getElementById('dotFilterActive');
+      const promoBtn = document.getElementById('togglePromoBtn');
+
+      if (filterState.activeOnly) {
+        activeBtn.classList.add('ring-2', 'ring-[#9AD3B8]', 'bg-white');
+        dotActive.classList.remove('bg-[#C7BECB]');
+        dotActive.classList.add('bg-[#66C294]');
+      } else {
+        activeBtn.classList.remove('ring-2', 'ring-[#9AD3B8]', 'bg-white');
+        dotActive.classList.remove('bg-[#66C294]');
+        dotActive.classList.add('bg-[#C7BECB]');
+      }
+
+      if (filterState.promoOnly) {
+        promoBtn.classList.add('ring-2', 'ring-[#E5A9C0]', 'bg-white', 'text-[#9A587A]');
+      } else {
+        promoBtn.classList.remove('ring-2', 'ring-[#E5A9C0]', 'bg-white', 'text-[#9A587A]');
+      }
+      renderStudentList();
+    }
+
+    function getStudentVisibleDomains(stu) {
+      const certified = Array.isArray(stu.domains) ? stu.domains : [];
+      if (Array.isArray(stu.activeDomains) && stu.activeDomains.length > 0) {
+        const valid = stu.activeDomains.filter(d => certified.includes(d));
+        if (valid.length > 0) return valid;
+      }
+      return certified;
+    }
+
+    function renderStudentList() {
+      const container = document.getElementById('studentListContainer');
+      const countLabel = document.getElementById('directoryCountLabel');
+      if (!container) return;
+
+      const filtered = appData.students.filter(stu => {
+        if (filterState.activeOnly && stu.status !== 'active') return false;
+        if (filterState.promoOnly && !stu.promoEnabled) return false;
+        const visibleDomains = getStudentVisibleDomains(stu);
+        if (filterState.selectedDomain !== '全部') {
+          if (!visibleDomains.includes(filterState.selectedDomain)) return false;
+        }
+        if (filterState.searchQuery) {
+          const q = filterState.searchQuery;
+          const haystack = [
+            stu.name,
+            stu.code,
+            stu.bio,
+            stu.restingBio || '',
+            ...(stu.tags || []),
+            ...visibleDomains
+          ].join(' ').toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (countLabel) {
+        countLabel.textContent = `共 ${filtered.length} 位同频者`;
+      }
+
+      if (filtered.length === 0) {
+        const isAllDefaultView =
+          appData.students.length === 0 ||
+          (filterState.selectedDomain === '全部' &&
+            !filterState.searchQuery &&
+            !filterState.activeOnly &&
+            !filterState.promoOnly);
+
+        if (isAllDefaultView) {
+          container.innerHTML = `
+            <div class="glass-card rounded-3xl p-8 text-center space-y-2.5">
+              <div class="text-xl text-[#8E7AB5]">✦</div>
+              <p class="font-serif-sc text-sm font-bold text-[#4A424D] tracking-wide">名录虚位以待，期待你的加入</p>
+              <p class="text-[11px] text-[#7E7087] leading-relaxed max-w-[260px] mx-auto">
+                完成明见课程体系研修与考核认证后，你的专属名片将在此点亮微光
+              </p>
+              <div class="pt-1.5">
+                <button type="button" onclick="switchGuestTab('philosophy')"
+                        class="px-4 py-2 rounded-full bg-white/95 border border-[#E2D4EE] text-[11px] font-semibold text-[#5B4B78] shadow-2xs active:scale-95 transition">
+                  了解课程体系 ✧
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="glass-card rounded-3xl p-8 text-center space-y-2">
+              <div class="text-xl text-[#8E7AB5]">✧</div>
+              <p class="text-xs font-semibold text-[#5A4E61]">暂未找到符合当前筛选条件的同频者</p>
+              <p class="text-[11px] text-[#8C7E96]">可以尝试切换其他领域标签或清空搜索词</p>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      // 营业中排在前面，休息中自动柔和置灰排在后面
+      const sorted = [...filtered].sort((a, b) => {
+        if (a.status === b.status) return 0;
+        return a.status === 'active' ? -1 : 1;
+      });
+
+      container.innerHTML = sorted.map(stu => {
+        const isActive = stu.status === 'active';
+        const grad = AVATAR_GRADIENTS[(stu.avatarGrad || 0) % AVATAR_GRADIENTS.length];
+        const firstChar = escapeHtml((stu.name || '光').slice(0, 1));
+        const tagsHtml = (stu.tags || []).slice(0, 3).map(t => `
+          <span class="px-2 py-0.5 rounded-lg text-[10px] font-medium ${
+            isActive
+              ? 'bg-[#F7EFF9] text-[#5B4B78] border border-[#E5D9F0]'
+              : 'bg-[#EFECEF] text-[#7D7584] border border-[#E3DFE6]'
+          }">
+            ${escapeHtml(String(t).slice(0, 6))}
+          </span>
+        `).join('');
+
+        const previewText = isActive
+          ? (stu.bio || '暂无简介')
+          : (stu.restingBio || '休息调整中，暂不接单，感谢理解。');
+
+        return `
+          <article onclick="openStudentDetailModal('${escapeHtml(stu.id)}')"
+                   class="glass-card rounded-3xl p-4 transition active:scale-[0.99] cursor-pointer ${
+                     isActive ? '' : 'opacity-72 grayscale-[35%] bg-white/60'
+                   }">
+            <div class="flex items-start gap-3">
+              <!-- 纯色微光文字头像 + 营业呼吸灯 -->
+              <div class="relative shrink-0">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center text-white font-serif-sc text-lg font-bold shadow-xs">
+                  ${firstChar}
+                </div>
+                <span title="${isActive ? '营业中' : '休息中'}"
+                      class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-white ${
+                        isActive ? 'status-dot-active' : 'status-dot-resting'
+                      }"></span>
+              </div>
+
+              <!-- 右侧极简信息（外收内放美学：不堆砌徽章） -->
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-1.5">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <h3 class="text-sm font-bold text-[#4A424D] truncate">${escapeHtml(stu.name)}</h3>
+                    <span class="text-[10px] font-mono text-[#7B6E83] bg-white/95 px-1.5 py-0.5 rounded-md border border-[#E5D9F0] shrink-0">
+                      ${escapeHtml(stu.code)}
+                    </span>
+                  </div>
+                  ${
+                    stu.promoEnabled && stu.promoText && isActive
+                      ? `<span class="shrink-0 px-2 py-0.5 rounded-full bg-gradient-to-r from-[#FCE4EC] to-[#F3E5F5] text-[#9E476E] text-[10px] font-semibold border border-white">✦ ${escapeHtml(stu.promoText)}</span>`
+                      : `<span class="shrink-0 text-[10px] ${isActive ? 'text-[#3F8E68] font-semibold' : 'text-[#8C7E96]'}">${isActive ? '● 营业中' : '☾ 休息中'}</span>`
+                  }
+                </div>
+
+                <!-- 3个个性短标签（严格6字内） -->
+                <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                  ${tagsHtml}
+                </div>
+
+                <!-- 两行简介 / 休息告示预览 -->
+                <p class="text-xs text-[#5E5266] leading-relaxed mt-2 line-clamp-2">
+                  ${escapeHtml(previewText)}
+                </p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openStudentDetailModal(studentId) {
+      const stu = appData.students.find(s => s.id === studentId);
+      if (!stu) return;
+
+      const isActive = stu.status === 'active';
+      const grad = AVATAR_GRADIENTS[(stu.avatarGrad || 0) % AVATAR_GRADIENTS.length];
+      const firstChar = escapeHtml((stu.name || '光').slice(0, 1));
+      const visibleDomains = getStudentVisibleDomains(stu);
+
+      const domainsBadges = (stu.domains || []).map(d => {
+        const isServing = visibleDomains.includes(d);
+        return `
+          <span class="px-2.5 py-1 rounded-full ${
+            isServing
+              ? 'bg-gradient-to-r from-[#F6E8F0] to-[#ECE6FA] text-[#4E3E6B] font-semibold border border-white'
+              : 'bg-white/75 text-[#8C7E96] border border-[#E5DCEB]'
+          } text-[11px]">
+            ✧ ${escapeHtml(d)}${isServing ? '' : '（暂未开放）'}
+          </span>
+        `;
+      }).join('');
+
+      const docsHtml = (stu.docs || []).map(doc => `
+        <div onclick="copyText('${escapeHtml(doc.url)}', '已复制腾讯文档只读链接')"
+             class="p-3 rounded-2xl bg-white border border-[#E2D4EE] flex items-center justify-between gap-2 cursor-pointer active:scale-[0.99] transition">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-xs text-[#5B4B78] shrink-0">❖</span>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-[#4E3E6B] truncate">${escapeHtml(doc.title)}</p>
+              <p class="text-[10px] text-[#7B6E83] font-mono truncate">${escapeHtml(doc.url)}</p>
+            </div>
+          </div>
+          <span class="shrink-0 px-2.5 py-1 rounded-full bg-[#5B4B78] text-white text-[10px] font-semibold">
+            复制链接
+          </span>
+        </div>
+      `).join('');
+
+      const restingBannerHtml = !isActive ? `
+        <div class="p-3.5 rounded-2xl bg-[#F4F0F6] border border-[#DFD5E6]">
+          <div class="text-xs font-bold text-[#5A4E63] mb-1">☾ 休息中告示</div>
+          <p class="text-xs text-[#4F4654] leading-relaxed whitespace-pre-line">${escapeHtml(stu.restingBio || '当前正在闭关休整中，暂不接单，感谢理解与等待。')}</p>
+        </div>
+      ` : '';
+
+      const detailContainer = document.getElementById('studentDetailContent');
+      detailContainer.innerHTML = `
+        <!-- 顶部个人名片头 -->
+        <div class="flex items-center gap-3.5">
+          <div class="relative shrink-0">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center text-white font-serif-sc text-xl font-bold shadow-sm">
+              ${firstChar}
+            </div>
+            <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-white ${isActive ? 'status-dot-active' : 'status-dot-resting'}"></span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="font-serif-sc text-lg font-bold text-[#4A424D]">${escapeHtml(stu.name)}</h3>
+              <span class="px-2 py-0.5 rounded-md bg-white border border-[#E5D9F0] font-mono text-[11px] font-semibold text-[#5B4B78]">${escapeHtml(stu.code)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${isActive ? 'bg-[#E6F6EE] text-[#2F7A56]' : 'bg-[#EFECEF] text-[#6E6476]'}">
+                ${isActive ? '● 营业中' : '☾ 休息中'}
+              </span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-1.5">
+              ${(stu.tags || []).map(t => `<span class="px-2 py-0.5 rounded-lg bg-white text-[#5B4B78] text-[10px] font-medium border border-[#E5D9F0]">#${escapeHtml(t)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        ${restingBannerHtml}
+
+        <!-- 已认证研修领域 -->
+        <div class="p-3.5 rounded-2xl bg-white/90 border border-white space-y-2">
+          <div class="text-[11px] font-bold text-[#4E3E6B]">✦ 官方已认证研修领域</div>
+          <div class="flex flex-wrap gap-1.5">${domainsBadges}</div>
+        </div>
+
+        <!-- 个人理念与陪伴风格 -->
+        <div class="p-3.5 rounded-2xl bg-white/90 border border-white space-y-1.5">
+          <div class="text-[11px] font-bold text-[#4E3E6B]">✧ 个人理念与陪伴风格</div>
+          <p class="text-xs text-[#4A424D] leading-relaxed whitespace-pre-line">${escapeHtml(stu.philosophy || '保持真诚与边界，温柔陪伴。')}</p>
+        </div>
+
+        <!-- 服务项目与对价参考 -->
+        <div class="p-3.5 rounded-2xl bg-white/90 border border-white space-y-1.5">
+          <div class="text-[11px] font-bold text-[#4E3E6B]">❖ 服务项目与对价参考</div>
+          <p class="text-xs text-[#4A424D] leading-relaxed whitespace-pre-line">${escapeHtml(stu.services || '具体项目与对价请复制微信号详询。')}</p>
+        </div>
+
+        <!-- 接单须知与伦理边界 -->
+        <div class="p-3.5 rounded-2xl bg-white/90 border border-white space-y-1.5">
+          <div class="text-[11px] font-bold text-[#4E3E6B]">◈ 接单须知与伦理边界</div>
+          <p class="text-xs text-[#4A424D] leading-relaxed whitespace-pre-line">${escapeHtml(stu.boundaries || '遵守《从业伦理契约与免责公约》。')}</p>
+        </div>
+
+        <!-- 课程结业认证与收录专区（腾讯文档考核档案） -->
+        <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#F7F1FA] to-[#FCF4F8] border border-[#E2D4EE] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-[#4E3E6B]">✦ 课程结业认证 · 腾讯文档考核档案</span>
+            <span class="text-[10px] text-[#7B6E83]">点击复制只读链接</span>
+          </div>
+          <div class="space-y-2">${docsHtml || '<p class="text-[11px] text-[#7B6E83]">暂无公开档案链接</p>'}</div>
+        </div>
+
+        <!-- 底部一键复制微信号 -->
+        <div class="pt-1 pb-2">
+          <button type="button" onclick="copyText('${escapeHtml(stu.wechat)}', '已复制微信号：${escapeHtml(stu.wechat)}')"
+                  class="w-full py-3.5 rounded-2xl bg-[#5B4B78] text-white text-xs font-semibold shadow-md flex items-center justify-center gap-2 active:scale-[0.99] transition">
+            <span>✦</span>
+            <span>一键复制微信号（${escapeHtml(stu.wechat)}）</span>
+          </button>
+        </div>
+      `;
+
+      document.getElementById('studentDetailModal').classList.remove('hidden');
+    }
+
+    function closeStudentDetailModal() {
+      document.getElementById('studentDetailModal').classList.add('hidden');
+    }
+
+    function renderPhilosophyView() {
+      const titleEl = document.getElementById('heroTitleDisplay');
+      const subEl = document.getElementById('heroSubtitleDisplay');
+      const msgEl = document.getElementById('founderMessageDisplay');
+      const countBadge = document.getElementById('liveCourseCountBadge');
+      const courseContainer = document.getElementById('courseListContainer');
+      const foundersContainer = document.getElementById('foundersWechatContainer');
+
+      if (titleEl) titleEl.textContent = appData.heroTitle || '';
+      if (subEl) subEl.textContent = appData.heroSubtitle || '';
+      if (msgEl) msgEl.textContent = appData.founderMessage || '';
+
+      const courses = appData.courses || [];
+      if (countBadge) {
+        countBadge.textContent = `共 ${courses.length} 大研修方向`;
+      }
+
+      if (courseContainer) {
+        courseContainer.innerHTML = courses.map((c, idx) => {
+          const accentColor = escapeHtml(c.color || '#7C689E');
+          const serial = String(idx + 1).padStart(2, '0');
+          return `
+            <div class="glass-card rounded-3xl p-4 relative overflow-hidden">
+              <div class="flex items-start gap-3.5">
+                <div class="relative shrink-0 mt-0.5">
+                  <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-white via-[#FCF8FE] to-[#F4ECF9] border border-white flex items-center justify-center text-base font-semibold shadow-[0_6px_16px_-4px_rgba(142,122,181,0.2)]"
+                       style="color: ${accentColor};">
+                    ${escapeHtml(c.emoji || '✦')}
+                  </div>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <h4 class="font-serif-sc text-[13.5px] font-bold tracking-wide truncate" style="color: ${accentColor};">
+                      ${escapeHtml(c.title)}
+                    </h4>
+                    <span class="shrink-0 font-mono text-[10px] tracking-widest text-[#B2A2BC] bg-white/80 px-2 py-0.5 rounded-full border border-[#EFE5F4]">
+                      0${idx + 1 > 9 ? '' : ''}${idx + 1}
+                    </span>
+                  </div>
+                  <div class="h-[1px] w-10 my-1.5 opacity-45" style="background: linear-gradient(90deg, ${accentColor}, transparent);"></div>
+                  <p class="text-xs text-[#4F4654] leading-relaxed whitespace-pre-line">
+                    ${escapeHtml(c.desc)}
+                  </p>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (foundersContainer) {
+        const founders = appData.foundersWechat || [];
+        foundersContainer.innerHTML = founders.map(f => `
+          <div class="p-3 rounded-2xl bg-white/95 border border-[#E5D9F0] flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-[#4A424D] truncate">${escapeHtml(f.name)}</div>
+              <div class="text-[11px] font-mono text-[#7B6E83] truncate mt-0.5">微信号：${escapeHtml(f.wechat)}</div>
+            </div>
+            <button type="button" onclick="copyText('${escapeHtml(f.wechat)}', '已复制${escapeHtml(f.name)}微信号')"
+                    class="shrink-0 px-3.5 py-2 rounded-xl bg-[#5B4B78] text-white text-[11px] font-semibold shadow-2xs active:scale-95 transition">
+              复制微信
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function switchGuestTab(tab) {
+      currentGuestTab = tab;
+      const dirView = document.getElementById('tabDirectoryView');
+      const phiView = document.getElementById('tabPhilosophyView');
+      const btnDir = document.getElementById('navTabDirectory');
+      const btnPhi = document.getElementById('navTabPhilosophy');
+
+      if (tab === 'directory') {
+        dirView.classList.remove('hidden');
+        phiView.classList.add('hidden');
+        btnDir.className = 'flex-1 py-2.5 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 bg-[#5B4B78] text-white shadow-sm transition';
+        btnPhi.className = 'flex-1 py-2.5 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 text-[#4A424D] hover:bg-white/60 transition';
+      } else {
+        dirView.classList.add('hidden');
+        phiView.classList.remove('hidden');
+        phiView.classList.add('flex');
+        btnPhi.className = 'flex-1 py-2.5 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 bg-[#5B4B78] text-white shadow-sm transition';
+        btnDir.className = 'flex-1 py-2.5 rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 text-[#4A424D] hover:bg-white/60 transition';
+        renderPhilosophyView();
+      }
+    }
+
+    function openEthicsModal() {
+      document.getElementById('ethicsModalIntro').textContent = appData.ethicsIntro || '';
+      document.getElementById('ethicsModalBody').textContent = appData.ethicsContent || '';
+      document.getElementById('ethicsModal').classList.remove('hidden');
+    }
+
+    function closeEthicsModal() {
+      document.getElementById('ethicsModal').classList.add('hidden');
+    }
+
+    function openDisclaimerModal(forcedFirstVisit = false) {
+      isFirstVisitForced = forcedFirstVisit;
+      document.getElementById('disclaimerModalIntro').textContent = appData.disclaimerIntro || '';
+      document.getElementById('disclaimerModalBody').textContent = appData.disclaimerContent || '';
+      const badge = document.getElementById('disclaimerModalBadge');
+      const closeBtn = document.getElementById('disclaimerCloseIconBtn');
+      if (forcedFirstVisit) {
+        badge.textContent = '首次访问必读 · 平台中立声明';
+        closeBtn.classList.add('hidden');
+      } else {
+        badge.textContent = '平台中立与交易边界声明';
+        closeBtn.classList.remove('hidden');
+      }
+      document.getElementById('disclaimerModal').classList.remove('hidden');
+    }
+
+    function closeDisclaimerModal() {
+      document.getElementById('disclaimerModal').classList.add('hidden');
+      isFirstVisitForced = false;
+    }
+
+    function acknowledgeDisclaimerModal() {
+      try {
+        localStorage.setItem(FIRST_VISIT_ACK_KEY, '1');
+      } catch (e) {}
+      closeDisclaimerModal();
+    }
+
+    function dismissSplashScreen() {
+      if (splashDismissed) return;
+      splashDismissed = true;
+      clearTimeout(window._splashTimer);
+      const overlay = document.getElementById('splashOverlay');
+      if (overlay) {
+        overlay.classList.add('splash-fade-out');
+        setTimeout(() => {
+          overlay.classList.add('hidden');
+          checkAndShowFirstVisitDisclaimer();
+        }, 620);
+      } else {
+        checkAndShowFirstVisitDisclaimer();
+      }
+    }
+
+    function checkAndShowFirstVisitDisclaimer() {
+      try {
+        const hasAck = localStorage.getItem(FIRST_VISIT_ACK_KEY);
+        if (!hasAck) {
+          openDisclaimerModal(true);
+        }
+      } catch (e) {
+        openDisclaimerModal(true);
+      }
+    }
+
+    // =========================================================================
+    // 3. 三端切换与身份登录逻辑（底部版权连点 5 下触发）
+    // =========================================================================
+    function handleFooterSecretClick() {
+      secretClickCount++;
+      clearTimeout(secretClickTimer);
+      secretClickTimer = setTimeout(() => {
+        secretClickCount = 0;
+      }, 1500);
+      if (secretClickCount >= 5) {
+        secretClickCount = 0;
+        openLoginModal('student');
+      }
+    }
+
+    function openLoginModal(defaultMode = 'student') {
+      switchLoginMode(defaultMode);
+      const stuCodeInput = document.getElementById('loginStudentCode');
+      const stuPassInput = document.getElementById('loginStudentPassword');
+      const adminPassInput = document.getElementById('loginAdminPassword');
+      if (stuCodeInput) stuCodeInput.value = '';
+      if (stuPassInput) stuPassInput.value = '';
+      if (adminPassInput) adminPassInput.value = '';
+      document.getElementById('loginModal').classList.remove('hidden');
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModal').classList.add('hidden');
+    }
+
+    function switchLoginMode(mode) {
+      const tabStu = document.getElementById('loginTabStudent');
+      const tabAdm = document.getElementById('loginTabAdmin');
+      const formStu = document.getElementById('loginFormStudent');
+      const formAdm = document.getElementById('loginFormAdmin');
+
+      if (mode === 'student') {
+        tabStu.className = 'py-2 rounded-xl bg-[#5B4B78] text-white font-semibold transition';
+        tabAdm.className = 'py-2 rounded-xl text-[#4A424D] font-medium transition';
+        formStu.classList.remove('hidden');
+        formAdm.classList.add('hidden');
+      } else {
+        tabAdm.className = 'py-2 rounded-xl bg-[#5B4B78] text-white font-semibold transition';
+        tabStu.className = 'py-2 rounded-xl text-[#4A424D] font-medium transition';
+        formAdm.classList.remove('hidden');
+        formStu.classList.add('hidden');
+      }
+    }
+
+    async function submitStudentLogin() {
+      const code = document.getElementById('loginStudentCode').value.trim().toUpperCase();
+      const pass = document.getElementById('loginStudentPassword').value.trim();
+      if (!code || !pass) {
+        showToast('请输入学员编号与登录密码', '!');
+        return;
+      }
+
+      // 登录前同步一次云端最新数据，防止主理人刚签发编号尚未刷新
+      await fetchCloudData();
+
+      const stu = appData.students.find(s => s.code.toUpperCase() === code && s.password === pass);
+      if (!stu) {
+        showToast('编号或工作台密码不正确', '!');
+        return;
+      }
+      closeLoginModal();
+
+      // 首次登录未签署公约：拦截并弹出强制阅读勾选签署弹窗
+      if (!stu.hasAgreedEthics) {
+        pendingFirstLoginStudentId = stu.id;
+        openFirstLoginEthicsModal();
+        return;
+      }
+
+      loggedInStudentId = stu.id;
+      currentRole = 'student';
+      enterStudentWorkbench(stu);
+      showToast(`欢迎回来，${stu.name}`, '✦');
+    }
+
+    function openFirstLoginEthicsModal() {
+      document.getElementById('firstLoginEthicsIntro').textContent = appData.ethicsIntro || '';
+      document.getElementById('firstLoginEthicsBody').textContent = appData.ethicsContent || '';
+      const cb = document.getElementById('firstLoginAgreeCheckbox');
+      cb.checked = false;
+      toggleFirstLoginConfirmBtn();
+      document.getElementById('firstLoginEthicsModal').classList.remove('hidden');
+    }
+
+    function toggleFirstLoginConfirmBtn() {
+      const cb = document.getElementById('firstLoginAgreeCheckbox');
+      const btn = document.getElementById('firstLoginConfirmBtn');
+      if (cb.checked) {
+        btn.disabled = false;
+        btn.classList.remove('opacity-45', 'cursor-not-allowed');
+        btn.textContent = '确认签署并进入工作台';
+      } else {
+        btn.disabled = true;
+        btn.classList.add('opacity-45', 'cursor-not-allowed');
+        btn.textContent = '请先勾选上方同意条款';
+      }
+    }
+
+    async function confirmFirstLoginEthics() {
+      const stu = appData.students.find(s => s.id === pendingFirstLoginStudentId);
+      document.getElementById('firstLoginEthicsModal').classList.add('hidden');
+      pendingFirstLoginStudentId = null;
+      if (!stu) return;
+
+      stu.hasAgreedEthics = true;
+      await pushCloudData();
+
+      loggedInStudentId = stu.id;
+      currentRole = 'student';
+      enterStudentWorkbench(stu);
+      showToast(`已签署伦理公约，欢迎入驻 ${stu.name}`, '✦');
+    }
+
+    function cancelFirstLoginEthics() {
+      document.getElementById('firstLoginEthicsModal').classList.add('hidden');
+      pendingFirstLoginStudentId = null;
+      showToast('需签署伦理公约后方可进入学员工作台', '!');
+    }
+
+    async function submitAdminLogin() {
+      const pass = document.getElementById('loginAdminPassword').value.trim();
+      if (!pass) {
+        showToast('请输入主理人管理口令', '!');
+        return;
+      }
+
+      await fetchCloudData();
+
+      const validPass = appData.adminPass || ADMIN_SECRET_PASS;
+      if (pass !== validPass) {
+        showToast('主理人管理口令错误', '!');
+        return;
+      }
+      currentRole = 'admin';
+      closeLoginModal();
+      enterAdminPanel();
+      showToast('已进入双主理人后台', '✦');
+    }
+
+    async function logoutToGuest() {
+      currentRole = 'guest';
+      loggedInStudentId = null;
+      editingCourseId = null;
+      document.getElementById('guestView').classList.remove('hidden');
+      document.getElementById('studentWorkbenchView').classList.add('hidden');
+      document.getElementById('adminPanelView').classList.add('hidden');
+      await fetchCloudData();
+      renderAllGuestViews();
+    }
+
+    // =========================================================================
+    // 4. 学员专属工作台逻辑
+    // =========================================================================
+    function enterStudentWorkbench(stu) {
+      document.getElementById('guestView').classList.add('hidden');
+      document.getElementById('adminPanelView').classList.add('hidden');
+      const wb = document.getElementById('studentWorkbenchView');
+      wb.classList.remove('hidden');
+      wb.classList.add('flex');
+
+      document.getElementById('stuWorkbenchTitle').textContent = `你好，${stu.name}`;
+
+      // 填充锁定只读信息
+      document.getElementById('stuLockedCode').textContent = stu.code;
+      document.getElementById('stuLockedDomains').innerHTML = (stu.domains || []).map(d => `
+        <span class="px-2.5 py-0.5 rounded-full bg-[#EFE7F6] text-[#4E3E6B] text-[11px] font-semibold">❖ ${escapeHtml(d)}</span>
+      `).join('');
+
+      document.getElementById('stuLockedDocsList').innerHTML = (stu.docs || []).map(d => `
+        <div class="px-3 py-2 rounded-xl bg-white border border-[#E5D9F0] flex items-center justify-between gap-2 text-[11px]">
+          <span class="font-semibold text-[#4E3E6B] truncate">❖ ${escapeHtml(d.title)}</span>
+          <span class="font-mono text-[#7B6E83] truncate max-w-[140px]">${escapeHtml(d.url)}</span>
+        </div>
+      `).join('');
+
+      // 渲染自主勾选业务范围（严格限定在 stu.domains 已认证范围之内）
+      const activeDomains = getStudentVisibleDomains(stu);
+      const activeDomainsContainer = document.getElementById('stuEditActiveDomainsList');
+      activeDomainsContainer.innerHTML = (stu.domains || []).map(domain => {
+        const checked = activeDomains.includes(domain);
+        return `
+          <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#FAF7FC] border border-[#DCD0E4] text-xs font-medium text-[#4A424D] cursor-pointer">
+            <input type="checkbox" value="${escapeHtml(domain)}" class="stu-active-domain-cb accent-[#5B4B78]" ${checked ? 'checked' : ''} />
+            <span class="truncate">${escapeHtml(domain)}</span>
+          </label>
+        `;
+      }).join('');
+
+      // 填充可编辑字段
+      document.getElementById('stuEditStatus').value = stu.status || 'active';
+      document.getElementById('stuEditPromoEnabled').checked = !!stu.promoEnabled;
+      document.getElementById('stuEditPromoText').value = stu.promoText || '';
+      document.getElementById('stuEditName').value = stu.name || '';
+      document.getElementById('stuEditWechat').value = stu.wechat || '';
+      document.getElementById('stuEditTag1').value = (stu.tags && stu.tags[0]) || '';
+      document.getElementById('stuEditTag2').value = (stu.tags && stu.tags[1]) || '';
+      document.getElementById('stuEditTag3').value = (stu.tags && stu.tags[2]) || '';
+
+      document.getElementById('stuEditBio').value = stu.bio || '';
+      document.getElementById('stuEditPhilosophy').value = stu.philosophy || '';
+      document.getElementById('stuEditServices').value = stu.services || '';
+      document.getElementById('stuEditBoundaries').value = stu.boundaries || '';
+      document.getElementById('stuEditRestingBio').value = stu.restingBio || '';
+
+      document.getElementById('stuNewPassword').value = '';
+      document.getElementById('stuConfirmPassword').value = '';
+
+      handleStudentStatusChange();
+    }
+
+    function handleStudentStatusChange() {
+      const status = document.getElementById('stuEditStatus').value;
+      const activeGroup = document.getElementById('stuActiveFieldsGroup');
+      const restingGroup = document.getElementById('stuRestingFieldsGroup');
+      if (status === 'active') {
+        activeGroup.classList.remove('hidden');
+        restingGroup.classList.add('hidden');
+      } else {
+        activeGroup.classList.add('hidden');
+        restingGroup.classList.remove('hidden');
+      }
+    }
+
+    async function saveStudentProfile() {
+      const stu = appData.students.find(s => s.id === loggedInStudentId);
+      if (!stu) return;
+
+      const name = document.getElementById('stuEditName').value.trim();
+      const wechat = document.getElementById('stuEditWechat').value.trim();
+      if (!name || !wechat) {
+        showToast('展示昵称与微信号不可为空', '!');
+        return;
+      }
+
+      const selectedActiveDomains = Array.from(document.querySelectorAll('.stu-active-domain-cb:checked'))
+        .map(cb => cb.value)
+        .filter(d => (stu.domains || []).includes(d));
+
+      if (selectedActiveDomains.length === 0) {
+        showToast('请至少勾选 1 项当前展示的业务范围', '!');
+        return;
+      }
+
+      const rawTags = [
+        document.getElementById('stuEditTag1').value.trim().slice(0, 6),
+        document.getElementById('stuEditTag2').value.trim().slice(0, 6),
+        document.getElementById('stuEditTag3').value.trim().slice(0, 6)
+      ].filter(Boolean);
+
+      stu.status = document.getElementById('stuEditStatus').value;
+      stu.promoEnabled = document.getElementById('stuEditPromoEnabled').checked;
+      stu.promoText = document.getElementById('stuEditPromoText').value.trim().slice(0, 10);
+      stu.activeDomains = selectedActiveDomains;
+      stu.name = name;
+      stu.wechat = wechat;
+      stu.tags = rawTags.length > 0 ? rawTags : ['同频认证'];
+
+      stu.bio = document.getElementById('stuEditBio').value.trim();
+      stu.philosophy = document.getElementById('stuEditPhilosophy').value.trim();
+      stu.services = document.getElementById('stuEditServices').value.trim();
+      stu.boundaries = document.getElementById('stuEditBoundaries').value.trim();
+      stu.restingBio = document.getElementById('stuEditRestingBio').value.trim();
+
+      const btn = document.getElementById('stuSaveBtn');
+      if (btn) btn.textContent = '正在同步至云端...';
+      const ok = await pushCloudData();
+      if (btn) btn.textContent = '保存并同步更新云端名片';
+
+      document.getElementById('stuWorkbenchTitle').textContent = `你好，${stu.name}`;
+      if (ok) {
+        showToast('名片与营业设置已同步至云端', '✦');
+      }
+    }
+
+    async function updateStudentPasswordOnly() {
+      const stu = appData.students.find(s => s.id === loggedInStudentId);
+      if (!stu) return;
+      const p1 = document.getElementById('stuNewPassword').value.trim();
+      const p2 = document.getElementById('stuConfirmPassword').value.trim();
+
+      if (p1.length < 4) {
+        showToast('新密码至少需要 4 位字符', '!');
+        return;
+      }
+      if (p1 !== p2) {
+        showToast('两次输入的新密码不一致', '!');
+        return;
+      }
+
+      stu.password = p1;
+      const ok = await pushCloudData();
+      document.getElementById('stuNewPassword').value = '';
+      document.getElementById('stuConfirmPassword').value = '';
+      if (ok) {
+        showToast('工作台密码已更新并云端同步', '✦');
+      }
+    }
+
+    // =========================================================================
+    // 5. 通用文案排版助手弹窗（学员端 & 主理人端共用 + 12 款简约单色列点）
+    // =========================================================================
+    function initDecorativeBulletsBar() {
+      const bar = document.getElementById('decorativeBulletsBar');
+      if (!bar) return;
+      bar.innerHTML = DECORATIVE_BULLETS.map(sym => `
+        <button type="button" onclick="insertBulletSymbol('${sym}')"
+                class="py-1.5 rounded-xl bg-white border border-[#DCD0E4] text-sm font-medium text-[#4E3E6B] hover:bg-[#F4ECF9] active:scale-95 transition">
+          ${sym}
+        </button>
+      `).join('');
+    }
+
+    function openTypesetModal(targetTextareaId, title) {
+      activeTypesetTargetId = targetTextareaId;
+      const sourceEl = document.getElementById(targetTextareaId);
+      const targetEl = document.getElementById('typesetTextarea');
+      document.getElementById('typesetModalTitle').textContent = title;
+      targetEl.value = sourceEl ? sourceEl.value : '';
+      document.getElementById('typesetModal').classList.remove('hidden');
+      setTimeout(() => {
+        autoResizeTypesetTextarea();
+        targetEl.focus();
+      }, 60);
+    }
+
+    function closeTypesetModal() {
+      document.getElementById('typesetModal').classList.add('hidden');
+      activeTypesetTargetId = null;
+    }
+
+    function applyTypesetContent() {
+      if (activeTypesetTargetId) {
+        const sourceEl = document.getElementById(activeTypesetTargetId);
+        const targetEl = document.getElementById('typesetTextarea');
+        if (sourceEl && targetEl) {
+          sourceEl.value = targetEl.value;
+        }
+      }
+      closeTypesetModal();
+      showToast('排版内容已填入表单', '✦');
+    }
+
+    function autoResizeTypesetTextarea() {
+      const ta = document.getElementById('typesetTextarea');
+      if (!ta) return;
+      ta.style.height = 'auto';
+      ta.style.height = Math.max(240, ta.scrollHeight + 16) + 'px';
+    }
+
+    function insertBulletSymbol(symbol) {
+      const ta = document.getElementById('typesetTextarea');
+      if (!ta) return;
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      const val = ta.value;
+
+      const before = val.slice(0, start);
+      const after = val.slice(end);
+      const needsNewline = before.length > 0 && !before.endsWith('\n');
+      const insertion = (needsNewline ? '\n' : '') + symbol + ' ';
+
+      ta.value = before + insertion + after;
+      const newPos = before.length + insertion.length;
+      ta.setSelectionRange(newPos, newPos);
+      ta.focus();
+      autoResizeTypesetTextarea();
+
+      const scrollArea = document.getElementById('typesetScrollArea');
+      if (scrollArea) {
+        scrollArea.scrollTop = scrollArea.scrollHeight;
+      }
+    }
+
+    function insertContinuationBullet() {
+      const ta = document.getElementById('typesetTextarea');
+      if (!ta) return;
+      const start = ta.selectionStart;
+      const before = ta.value.slice(0, start);
+      const lines = before.split('\n');
+      const currentLine = lines[lines.length - 1].trim();
+      const matched = DECORATIVE_BULLETS.find(sym => currentLine.startsWith(sym));
+      insertBulletSymbol(matched || '•');
+    }
+
+    // 监听手机键盘弹出时的可视视口变化，避免遮挡编辑区
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', () => {
+        const dialog = document.getElementById('typesetDialog');
+        const modal = document.getElementById('typesetModal');
+        if (dialog && modal && !modal.classList.contains('hidden')) {
+          dialog.style.height = `${Math.round(window.visualViewport.height * 0.92)}px`;
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. 主理人双人后台逻辑
+    // =========================================================================
+    function enterAdminPanel() {
+      document.getElementById('guestView').classList.add('hidden');
+      document.getElementById('studentWorkbenchView').classList.add('hidden');
+      const panel = document.getElementById('adminPanelView');
+      panel.classList.remove('hidden');
+      panel.classList.add('flex');
+
+      editingCourseId = null;
+      switchAdminSubTab('brand');
+      populateAdminBrandForm();
+      renderAdminCoursesAndDomains();
+      renderAdminStudentsSection();
+    }
+
+    function switchAdminSubTab(tab) {
+      const tabs = ['brand', 'courses', 'students'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`adminSubTabBtn${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        const sec = document.getElementById(`adminSection${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        if (t === tab) {
+          btn.className = 'py-2 rounded-xl bg-[#5B4B78] text-white font-semibold transition';
+          sec.classList.remove('hidden');
+        } else {
+          btn.className = 'py-2 rounded-xl text-[#4A424D] transition';
+          sec.classList.add('hidden');
+        }
+      });
+    }
+
+    function populateAdminBrandForm() {
+      document.getElementById('adminAnnouncementText').value = appData.announcement?.text || '';
+      document.getElementById('adminHeroTitle').value = appData.heroTitle || '';
+      document.getElementById('adminHeroSubtitle').value = appData.heroSubtitle || '';
+      document.getElementById('adminFounderMessage').value = appData.founderMessage || '';
+
+      const f1 = appData.foundersWechat?.[0] || { name: '主理人 · 一', wechat: '' };
+      const f2 = appData.foundersWechat?.[1] || { name: '主理人 · 二', wechat: '' };
+      document.getElementById('adminFounder1Name').value = f1.name;
+      document.getElementById('adminFounder1Wechat').value = f1.wechat;
+      document.getElementById('adminFounder2Name').value = f2.name;
+      document.getElementById('adminFounder2Wechat').value = f2.wechat;
+
+      document.getElementById('adminEthicsIntro').value = appData.ethicsIntro || '';
+      document.getElementById('adminEthicsContent').value = appData.ethicsContent || '';
+      document.getElementById('adminDisclaimerIntro').value = appData.disclaimerIntro || '';
+      document.getElementById('adminDisclaimerContent').value = appData.disclaimerContent || '';
+
+      const passHint = document.getElementById('adminCurrentPassHint');
+      if (passHint) {
+        passHint.textContent = `当前：${appData.adminPass || ADMIN_SECRET_PASS}`;
+      }
+      document.getElementById('adminNewPassInput').value = '';
+      document.getElementById('adminConfirmPassInput').value = '';
+
+      renderAnnouncementColorPalette();
+    }
+
+    async function updateAdminPasscode() {
+      const p1 = document.getElementById('adminNewPassInput').value.trim();
+      const p2 = document.getElementById('adminConfirmPassInput').value.trim();
+
+      if (p1.length < 4) {
+        showToast('主理人新口令至少需要 4 位字符', '!');
+        return;
+      }
+      if (p1 !== p2) {
+        showToast('两次输入的新口令不一致', '!');
+        return;
+      }
+
+      appData.adminPass = p1;
+      const ok = await pushCloudData();
+      document.getElementById('adminNewPassInput').value = '';
+      document.getElementById('adminConfirmPassInput').value = '';
+      const passHint = document.getElementById('adminCurrentPassHint');
+      if (passHint) {
+        passHint.textContent = `当前：${appData.adminPass}`;
+      }
+      if (ok) {
+        showToast('主理人通道口令已同步至云端', '✦');
+      }
+    }
+
+    function renderAnnouncementColorPalette() {
+      const palette = document.getElementById('announcementColorPalette');
+      if (!palette) return;
+      const currentColor = appData.announcement?.color || '#6F5B8E';
+      palette.innerHTML = MORANDI_PALETTE.map(c => `
+        <button type="button" onclick="selectAnnouncementColor('${c.hex}')"
+                title="${c.name}"
+                class="w-7 h-7 rounded-full border-2 transition ${currentColor === c.hex ? 'border-[#4A424D] scale-110' : 'border-white'}"
+                style="background-color: ${c.hex};"></button>
+      `).join('');
+    }
+
+    function selectAnnouncementColor(hex) {
+      if (!appData.announcement) appData.announcement = {};
+      appData.announcement.color = hex;
+      renderAnnouncementColorPalette();
+    }
+
+    async function saveAdminBrandSettings() {
+      appData.announcement.text = document.getElementById('adminAnnouncementText').value.trim() || '✦ 欢迎来到同频名录 ✦';
+      appData.heroTitle = document.getElementById('adminHeroTitle').value.trim();
+      appData.heroSubtitle = document.getElementById('adminHeroSubtitle').value.trim();
+      appData.founderMessage = document.getElementById('adminFounderMessage').value.trim();
+
+      appData.foundersWechat = [
+        {
+          name: document.getElementById('adminFounder1Name').value.trim() || '主理人 · 一',
+          wechat: document.getElementById('adminFounder1Wechat').value.trim()
+        },
+        {
+          name: document.getElementById('adminFounder2Name').value.trim() || '主理人 · 二',
+          wechat: document.getElementById('adminFounder2Wechat').value.trim()
+        }
+      ];
+
+      appData.ethicsIntro = document.getElementById('adminEthicsIntro').value.trim();
+      appData.ethicsContent = document.getElementById('adminEthicsContent').value.trim();
+      appData.disclaimerIntro = document.getElementById('adminDisclaimerIntro').value.trim();
+      appData.disclaimerContent = document.getElementById('adminDisclaimerContent').value.trim();
+
+      const ok = await pushCloudData();
+      if (ok) {
+        showToast('品牌、公告与声明已同步至云端', '✦');
+      }
+    }
+
+    // 课程与领域标签管理（支持新增 + 完整编辑）
+    function syncCourseEditorModeUI() {
+      const heading = document.getElementById('courseEditorHeading');
+      const badge = document.getElementById('courseEditingBadge');
+      const cancelBtn = document.getElementById('cancelEditCourseBtn');
+      const submitBtn = document.getElementById('submitCourseFormBtn');
+      const editorCard = document.getElementById('courseEditorCard');
+
+      if (!heading || !submitBtn) return;
+      if (editingCourseId) {
+        heading.textContent = '✦ 编辑课程谱系卡片';
+        badge.classList.remove('hidden');
+        cancelBtn.classList.remove('hidden');
+        submitBtn.textContent = '✦ 保存课程修改并同步云端';
+        editorCard.classList.add('ring-2', 'ring-[#C9B3E0]');
+      } else {
+        heading.textContent = '✧ 新增课程谱系卡片';
+        badge.classList.add('hidden');
+        cancelBtn.classList.add('hidden');
+        submitBtn.textContent = '+ 添加至课程谱系';
+        editorCard.classList.remove('ring-2', 'ring-[#C9B3E0]');
+      }
+    }
+
+    function renderAdminCoursesAndDomains() {
+      const domainListEl = document.getElementById('adminDomainTagsList');
+      domainListEl.innerHTML = (appData.domainTags || []).map(tag => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#DCD0E4] text-xs font-medium text-[#4E3E6B]">
+          <span>${escapeHtml(tag)}</span>
+          <button type="button" onclick="deleteAdminDomainTag('${escapeHtml(tag)}')"
+                  class="text-[#B5657B] hover:text-red-600 font-bold ml-0.5">✕</button>
+        </span>
+      `).join('');
+
+      const emojiPicker = document.getElementById('courseEmojiPicker');
+      emojiPicker.innerHTML = COURSE_EMOJIS.map(em => `
+        <button type="button" onclick="selectCourseEmoji('${em}')"
+                class="w-8 h-8 rounded-xl border text-sm font-semibold flex items-center justify-center transition ${
+                  selectedCourseEmoji === em ? 'bg-[#F3EBF9] border-[#5B4B78] text-[#4E3E6B] scale-105' : 'bg-white border-[#DCD0E4] text-[#6E6078]'
+                }">${em}</button>
+      `).join('');
+
+      const colorPicker = document.getElementById('courseColorPicker');
+      colorPicker.innerHTML = MORANDI_PALETTE.map(c => `
+        <button type="button" onclick="selectCourseColor('${c.hex}')"
+                class="w-6 h-6 rounded-full border-2 transition ${
+                  selectedCourseColor === c.hex ? 'border-[#4A424D] scale-110' : 'border-white'
+                }" style="background-color: ${c.hex};"></button>
+      `).join('');
+
+      syncCourseEditorModeUI();
+
+      const courses = appData.courses || [];
+      document.getElementById('adminCourseCountHint').textContent = `当前共 ${courses.length} 门`;
+      const listContainer = document.getElementById('adminCourseListContainer');
+      listContainer.innerHTML = courses.map(c => {
+        const isCurrentEditing = editingCourseId === c.id;
+        return `
+          <div class="glass-card rounded-2xl p-3.5 flex items-start justify-between gap-2.5 transition ${
+            isCurrentEditing ? 'ring-2 ring-[#9C84C2] bg-white/95' : ''
+          }">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-xl bg-white border border-[#EDE3F2] flex items-center justify-center text-sm font-semibold shrink-0"
+                    style="color: ${escapeHtml(c.color)};">${escapeHtml(c.emoji)}</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-bold" style="color: ${escapeHtml(c.color)};">${escapeHtml(c.title)}</span>
+                  ${isCurrentEditing ? '<span class="px-1.5 py-0.5 rounded-md bg-[#EFE7F6] text-[#5B4B78] text-[9px] font-semibold">正在编辑</span>' : ''}
+                </div>
+                <p class="text-[11px] text-[#5E5266] mt-0.5 leading-relaxed whitespace-pre-line">${escapeHtml(c.desc)}</p>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1.5 shrink-0">
+              <button type="button" onclick="startEditCourseCard('${escapeHtml(c.id)}')"
+                      class="px-2.5 py-1 rounded-xl bg-[#F3EBF9] text-[#4E3E6B] text-[11px] font-semibold active:scale-95 transition">
+                编辑
+              </button>
+              <button type="button" onclick="deleteCourseCard('${escapeHtml(c.id)}')"
+                      class="px-2.5 py-1 rounded-xl bg-[#FCEEF2] text-[#A84A66] text-[11px] font-semibold active:scale-95 transition">
+                删除
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startEditCourseCard(courseId) {
+      const course = (appData.courses || []).find(c => c.id === courseId);
+      if (!course) return;
+
+      editingCourseId = course.id;
+      selectedCourseEmoji = course.emoji || '✦';
+      selectedCourseColor = course.color || '#7C689E';
+
+      document.getElementById('newCourseTitle').value = course.title || '';
+      document.getElementById('newCourseDesc').value = course.desc || '';
+
+      renderAdminCoursesAndDomains();
+
+      const editorCard = document.getElementById('courseEditorCard');
+      if (editorCard) {
+        editorCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      showToast(`正在编辑：${course.title}`, '✦');
+    }
+
+    function cancelEditCourseCard() {
+      editingCourseId = null;
+      selectedCourseEmoji = '✦';
+      selectedCourseColor = '#7C689E';
+      document.getElementById('newCourseTitle').value = '';
+      document.getElementById('newCourseDesc').value = '';
+      renderAdminCoursesAndDomains();
+    }
+
+    async function submitCourseForm() {
+      const title = document.getElementById('newCourseTitle').value.trim();
+      const desc = document.getElementById('newCourseDesc').value.trim();
+      if (!title || !desc) {
+        showToast('请填写课程名称与理念说明', '!');
+        return;
+      }
+
+      if (editingCourseId) {
+        const target = (appData.courses || []).find(c => c.id === editingCourseId);
+        if (target) {
+          target.emoji = selectedCourseEmoji;
+          target.title = title;
+          target.color = selectedCourseColor;
+          target.desc = desc;
+        }
+        editingCourseId = null;
+        selectedCourseEmoji = '✦';
+        selectedCourseColor = '#7C689E';
+        document.getElementById('newCourseTitle').value = '';
+        document.getElementById('newCourseDesc').value = '';
+        const ok = await pushCloudData();
+        renderAdminCoursesAndDomains();
+        if (ok) {
+          showToast('课程修改已保存并云端同步', '✦');
+        }
+      } else {
+        appData.courses.push({
+          id: 'c_' + Date.now(),
+          emoji: selectedCourseEmoji,
+          title,
+          color: selectedCourseColor,
+          desc
+        });
+        document.getElementById('newCourseTitle').value = '';
+        document.getElementById('newCourseDesc').value = '';
+        const ok = await pushCloudData();
+        renderAdminCoursesAndDomains();
+        if (ok) {
+          showToast('已新增课程卡片并云端同步', '✦');
+        }
+      }
+    }
+
+    async function addAdminDomainTag() {
+      const input = document.getElementById('adminNewDomainInput');
+      const val = input.value.trim();
+      if (!val) {
+        showToast('请输入新领域名称', '!');
+        return;
+      }
+      if ((appData.domainTags || []).includes(val)) {
+        showToast('该领域标签已存在', '!');
+        return;
+      }
+      appData.domainTags.push(val);
+      input.value = '';
+      await pushCloudData();
+      renderAdminCoursesAndDomains();
+      renderAdminStudentsSection();
+      showToast(`已云端新增领域：${val}`, '✦');
+    }
+
+    async function deleteAdminDomainTag(tag) {
+      if ((appData.domainTags || []).length <= 1) {
+        showToast('至少需要保留 1 个认证领域', '!');
+        return;
+      }
+      appData.domainTags = appData.domainTags.filter(t => t !== tag);
+      await pushCloudData();
+      renderAdminCoursesAndDomains();
+      renderAdminStudentsSection();
+      showToast(`已移除领域：${tag}`, '✦');
+    }
+
+    function selectCourseEmoji(em) {
+      selectedCourseEmoji = em;
+      renderAdminCoursesAndDomains();
+    }
+
+    function selectCourseColor(hex) {
+      selectedCourseColor = hex;
+      renderAdminCoursesAndDomains();
+    }
+
+    async function deleteCourseCard(courseId) {
+      if (editingCourseId === courseId) {
+        editingCourseId = null;
+        document.getElementById('newCourseTitle').value = '';
+        document.getElementById('newCourseDesc').value = '';
+      }
+      appData.courses = appData.courses.filter(c => c.id !== courseId);
+      await pushCloudData();
+      renderAdminCoursesAndDomains();
+      showToast('课程卡片已删除', '✦');
+    }
+
+    // 学员编号签发、档案编辑与单向熔断
+    function renderAdminStudentsSection() {
+      const nextNum = String(appData.students.length + 1).padStart(3, '0');
+      document.getElementById('issueStudentCode').value = `MJ-2026-${nextNum}`;
+
+      const domainBox = document.getElementById('issueDomainsCheckboxes');
+      domainBox.innerHTML = (appData.domainTags || []).map((d, idx) => `
+        <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white border border-[#DCD0E4] text-xs font-medium text-[#4A424D] cursor-pointer">
+          <input type="checkbox" value="${escapeHtml(d)}" class="issue-domain-cb accent-[#5B4B78]" ${idx === 0 ? 'checked' : ''} />
+          <span class="truncate">${escapeHtml(d)}</span>
+        </label>
+      `).join('');
+
+      const roster = document.getElementById('adminStudentRosterList');
+      document.getElementById('adminTotalStudentsBadge').textContent = `共 ${appData.students.length} 人`;
+
+      if (appData.students.length === 0) {
+        roster.innerHTML = `
+          <div class="glass-card rounded-2xl p-6 text-center text-xs text-[#7B6E83]">
+            暂未签发学员编号，请在上方签发第一位认证学员
+          </div>
+        `;
+        return;
+      }
+
+      roster.innerHTML = appData.students.map(stu => `
+        <div class="glass-card rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-xs font-bold text-[#4E3E6B]">${escapeHtml(stu.code)}</span>
+              <span class="text-xs font-bold text-[#4A424D] truncate">${escapeHtml(stu.name)}</span>
+              <span class="px-1.5 py-0.5 rounded-md text-[10px] font-medium ${stu.status === 'active' ? 'bg-[#E6F6EE] text-[#2F7A56]' : 'bg-[#EFECEF] text-[#6E6476]'}">
+                ${stu.status === 'active' ? '营业中' : '休息中'}
+              </span>
+            </div>
+            <span class="text-[10px] font-mono text-[#5E5266] bg-white px-2 py-0.5 rounded-md border border-[#DCD0E4]">
+              密码: ${escapeHtml(stu.password)}
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1">
+            ${(stu.domains || []).map(d => `<span class="px-2 py-0.5 rounded-full bg-[#F3EBF9] text-[#4E3E6B] text-[10px] font-medium">✧ ${escapeHtml(d)}</span>`).join('')}
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${stu.hasAgreedEthics ? 'bg-[#E6F6EE] text-[#2F7A56]' : 'bg-[#FFF3E0] text-[#9A6326]'}">
+              ${stu.hasAgreedEthics ? '✓ 已签公约' : '⏳ 待首登签署'}
+            </span>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-1 border-t border-white/90">
+            <button type="button" onclick="openEditStudentArchiveModal('${escapeHtml(stu.id)}')"
+                    class="px-3 py-1.5 rounded-xl bg-[#F3EBF9] text-[#4E3E6B] text-[11px] font-semibold">
+              编辑考核档案
+            </button>
+            <button type="button" onclick="confirmMeltdownStudent('${escapeHtml(stu.id)}', '${escapeHtml(stu.name)}', '${escapeHtml(stu.code)}')"
+                    class="px-3 py-1.5 rounded-xl bg-[#FCEAEF] text-[#A84A66] text-[11px] font-semibold">
+              单向熔断注销
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function issueNewStudent() {
+      const code = document.getElementById('issueStudentCode').value.trim().toUpperCase();
+      const password = document.getElementById('issueStudentPass').value.trim() || '1111';
+      const name = document.getElementById('issueStudentName').value.trim();
+      const docTitle = document.getElementById('issueDocTitle').value.trim() || '官方考核认证档案';
+      const docUrl = document.getElementById('issueDocUrl').value.trim() || 'https://docs.qq.com/';
+
+      if (!code || !name) {
+        showToast('请填写学员编号与初始昵称', '!');
+        return;
+      }
+      if (appData.students.some(s => s.code.toUpperCase() === code)) {
+        showToast('该学员编号已存在，请更换', '!');
+        return;
+      }
+
+      const checkedDomains = Array.from(document.querySelectorAll('.issue-domain-cb:checked')).map(cb => cb.value);
+      if (checkedDomains.length === 0) {
+        showToast('请至少勾选 1 个认证领域', '!');
+        return;
+      }
+
+      appData.students.unshift({
+        id: 'stu_' + Date.now(),
+        code,
+        password,
+        name,
+        wechat: `${code.replace(/-/g, '_')}_WX`,
+        avatarGrad: appData.students.length % AVATAR_GRADIENTS.length,
+        status: 'active',
+        promoEnabled: false,
+        promoText: '',
+        hasAgreedEthics: false,
+        domains: [...checkedDomains],
+        activeDomains: [...checkedDomains],
+        tags: ['新晋认证', '真诚陪伴', '守边界'],
+        bio: '刚入驻同频名录的新晋认证研修生，欢迎来聊。',
+        restingBio: '目前正在闭关进修与能量沉淀中，暂不接单，感谢理解与等待。',
+        philosophy: '✦ 保持真诚与客观边界，陪你看见内在的微光。',
+        services: '✦ 专属文字陪伴 / 30min（私信详询）',
+        boundaries: '• 请提前私信预约时段\n• 遵守《从业伦理契约》不代做重大决定',
+        docs: [{ title: docTitle, url: docUrl }]
+      });
+
+      document.getElementById('issueStudentName').value = '';
+      document.getElementById('issueDocUrl').value = '';
+      const ok = await pushCloudData();
+      renderAdminStudentsSection();
+      if (ok) {
+        showToast(`已成功签发编号 ${code} 并云端上线`, '✦');
+      }
+    }
+
+    // 编辑在册学员考核档案弹窗
+    function openEditStudentArchiveModal(studentId) {
+      const stu = appData.students.find(s => s.id === studentId);
+      if (!stu) return;
+      editingArchiveStudentId = stu.id;
+      document.getElementById('editArchiveStudentHeader').textContent = `${stu.name}（${stu.code}）`;
+
+      const domainsBox = document.getElementById('editArchiveDomainsList');
+      domainsBox.innerHTML = (appData.domainTags || []).map(d => {
+        const checked = (stu.domains || []).includes(d);
+        return `
+          <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white border border-[#DCD0E4] text-xs font-medium text-[#4A424D] cursor-pointer">
+            <input type="checkbox" value="${escapeHtml(d)}" class="edit-archive-domain-cb accent-[#5B4B78]" ${checked ? 'checked' : ''} />
+            <span class="truncate">${escapeHtml(d)}</span>
+          </label>
+        `;
+      }).join('');
+
+      const docsContainer = document.getElementById('editArchiveDocsContainer');
+      docsContainer.innerHTML = '';
+      (stu.docs || []).forEach(doc => addArchiveDocRow(doc.title, doc.url));
+
+      document.getElementById('editStudentArchiveModal').classList.remove('hidden');
+    }
+
+    function addArchiveDocRow(title = '', url = '') {
+      const container = document.getElementById('editArchiveDocsContainer');
+      const row = document.createElement('div');
+      row.className = 'archive-doc-row p-2.5 rounded-2xl bg-white border border-[#DCD0E4] space-y-1.5';
+      row.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <input type="text" value="${escapeHtml(title)}" placeholder="文档标题（如：传讯考核档案）"
+                 class="doc-title-input flex-1 px-2.5 py-1.5 rounded-xl bg-[#FAF7FC] border border-[#DCD0E4] text-xs text-[#4A424D] focus:outline-none" />
+          <button type="button" onclick="this.closest('.archive-doc-row').remove()"
+                  class="px-2 py-1 rounded-lg bg-[#FCEAEF] text-[#A84A66] text-[10px] font-semibold">删</button>
+        </div>
+        <input type="text" value="${escapeHtml(url)}" placeholder="腾讯文档链接 https://docs.qq.com/..."
+               class="doc-url-input w-full px-2.5 py-1.5 rounded-xl bg-[#FAF7FC] border border-[#DCD0E4] font-mono text-[11px] text-[#4A424D] focus:outline-none" />
+      `;
+      container.appendChild(row);
+    }
+
+    function closeEditStudentArchiveModal() {
+      document.getElementById('editStudentArchiveModal').classList.add('hidden');
+      editingArchiveStudentId = null;
+    }
+
+    async function saveEditedStudentArchive() {
+      const stu = appData.students.find(s => s.id === editingArchiveStudentId);
+      if (!stu) return;
+
+      const checkedDomains = Array.from(document.querySelectorAll('.edit-archive-domain-cb:checked')).map(cb => cb.value);
+      if (checkedDomains.length === 0) {
+        showToast('请至少保留 1 项已认证领域', '!');
+        return;
+      }
+
+      const rows = Array.from(document.querySelectorAll('.archive-doc-row'));
+      const updatedDocs = rows.map(r => ({
+        title: r.querySelector('.doc-title-input').value.trim(),
+        url: r.querySelector('.doc-url-input').value.trim()
+      })).filter(d => d.title && d.url);
+
+      stu.domains = checkedDomains;
+      const existingActive = Array.isArray(stu.activeDomains) ? stu.activeDomains : checkedDomains;
+      const filteredActive = existingActive.filter(d => checkedDomains.includes(d));
+      stu.activeDomains = filteredActive.length > 0 ? filteredActive : [...checkedDomains];
+      stu.docs = updatedDocs;
+
+      const ok = await pushCloudData();
+      closeEditStudentArchiveModal();
+      renderAdminStudentsSection();
+      if (ok) {
+        showToast('学员认证领域与考核档案已同步至云端', '✦');
+      }
+    }
+
+    // 单向熔断注销（永久下架）
+    function confirmMeltdownStudent(studentId, name, code) {
+      const modal = document.getElementById('confirmModal');
+      document.getElementById('confirmModalTitle').textContent = '执行单向熔断注销';
+      document.getElementById('confirmModalMessage').textContent =
+        `确定要对学员「${name}」（编号 ${code}）执行单向熔断注销吗？执行后该编号与名片将从云端永久下架且不可恢复。`;
+      const okBtn = document.getElementById('confirmModalOkBtn');
+      okBtn.onclick = async () => {
+        appData.students = appData.students.filter(s => s.id !== studentId);
+        const ok = await pushCloudData();
+        closeConfirmModal();
+        renderAdminStudentsSection();
+        if (ok) {
+          showToast(`已永久熔断注销 ${code}`, '✦');
+        }
+      };
+      modal.classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 7. 页面初始化启动（并行加载云端最新数据与开屏动画）
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      initDecorativeBulletsBar();
+      renderAllGuestViews();
+
+      // 启动开屏动画定时淡出
+      window._splashTimer = setTimeout(() => {
+        dismissSplashScreen();
+      }, 1800);
+
+      // 并行从 Supabase 拉取云端最新数据并无感刷新界面
+      const synced = await fetchCloudData();
+      if (synced && currentRole === 'guest') {
+        renderAllGuestViews();
+      }
+    });
+  </script>
+</body>
+</html>
